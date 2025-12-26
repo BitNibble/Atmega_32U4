@@ -24,7 +24,7 @@ uint8_t adc_is_conversion_in_progress(void){
 	return dev()->adc->adcsra.par.adsc;
 }
 
-uint8_t adc_is_interrupt_flag_set(void){
+uint8_t adc_is_interrupt_triggered(void){
 	return dev()->adc->adcsra.par.adif;
 }
 
@@ -62,7 +62,7 @@ uint8_t adc_get_adjust(void){
 	return dev()->adc->admux.par.adlar;
 }
 
-void adc_set_aref(uint8_t aref){
+void adc_select_aref(uint8_t aref){
 	switch(aref){
 		// AREF, Internal VREF turned off
 		case 0: dev()->adc->admux.par.refs = 0; break;
@@ -90,7 +90,7 @@ uint8_t adc_get_auto_trigger(void){
 	return dev()->adc->adcsra.par.adate;
 }
 
-void adc_auto_trigger_source(uint8_t trigger){
+void adc_select_auto_trigger_source(uint8_t trigger){
 	switch(trigger){
 		// Free Running mode (ADC Interrupt Flag as trigger source)
 		case 0: dev()->adc->adcsrb.par.adts = 0; break;
@@ -265,9 +265,9 @@ uint8_t adc_get_prescaler(void){
 	return div_factor;
 }
 
-void adc_enable_disable_digital_input(uint16_t hbit_disable){
-	dev()->adc->didr0.var = WriteHLByte(hbit_disable).par.l.var;
-	dev()->adc->didr2.var = WriteHLByte(hbit_disable).par.h.var;
+void adc_select_digital_input(uint16_t hbits){
+	dev()->adc->didr0.var = WriteHLByte(hbits).par.l.var;
+	dev()->adc->didr2.var = WriteHLByte(hbits).par.h.var;
 }
 
 void adc_interrupt_enable(void){
@@ -278,16 +278,16 @@ void adc_interrupt_disable(void){
 	dev()->adc->adcsra.par.adie = 0;
 }
 
-uint16_t adc_get_if_conversion(void){
+uint16_t adc_get_interrupt_conversion(void){
 	static volatile uint16_t adc_value = 0;
-	if(adc_is_interrupt_flag_set()){ 
+	if(adc_is_interrupt_triggered()){ 
 		adc_value = adc_read();
 		adc_clear_interrupt_flag();
 	}
 	return adc_value;
 }
 
-uint16_t adc_get_adsc_conversion(void){
+uint16_t adc_get_conversion(void){
 	static volatile uint16_t adc_value = 0;
 	if(adc_is_conversion_complete()){
 		adc_value = adc_read();
@@ -301,11 +301,11 @@ int main(void) {
 	dev()->portf->ddr.var = 0;
 	dev()->portf->port.var = 255;
 	
-	adc_set_aref(1);
+	adc_select_aref(1);
 	adc_select_single_ended_input(0);
 	adc_select_prescaler(8);
 	adc_auto_trigger_enable();
-	adc_auto_trigger_source(0);
+	adc_select_auto_trigger_source(0);
 	adc_enable();
 	adc_start_first_conversion();
 	
@@ -315,7 +315,7 @@ int main(void) {
 
 	while (1) {
 		
-		tc1()->compareA(adc_get_if_conversion());
+		tc1()->compareA(adc_get_interrupt_conversion());
 
 	}
 
