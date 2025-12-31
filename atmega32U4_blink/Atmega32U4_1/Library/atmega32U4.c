@@ -24,6 +24,10 @@ static ATMEGA32U4 atmega32u4_setup = {
 	.eeprom = (Atmega32U4_Eeprom*) Atmega32U4_Eeprom_Address,
 	// EXINT
 	.exint = (Atmega32U4_ExternalInterrupt*) Atmega32U4_ExternalInterrupt_Address,
+	// JTAG
+	.jtag = (Atmega32U4_JtagInterface*) Atmega32U4_JtagInterface_Address,
+	// PLL
+	.pll = (Atmega32U4_PhaseLockedLoop*) Atmega32U4_PhaseLockedLoop_Address,
 	// PORTB
 	.portb = (Atmega32U4_PORTB*) Atmega32U4_PORTB_Address,
 	// PORTC
@@ -34,20 +38,16 @@ static ATMEGA32U4 atmega32u4_setup = {
 	.porte = (Atmega32U4_PORTE*) Atmega32U4_PORTE_Address,
 	// PORTF
 	.portf = (Atmega32U4_PORTF*) Atmega32U4_PORTF_Address,
-	// JTAG
-	.jtag = (Atmega32U4_JtagInterface*) Atmega32U4_JtagInterface_Address,
-	// PLL
-	.pll = (Atmega32U4_PhaseLockedLoop*) Atmega32U4_PhaseLockedLoop_Address,
 	// SPI
 	.spi = (Atmega32U4_SerialPeripherialInterface*) Atmega32U4_SerialPeripherialInterface_Address,
-	// TC4
-	.tc4 = (Atmega32U4_TimerCounter4*) Atmega32U4_TimerCounter4_Address,
+	// TC0
+	.tc0 = (Atmega32U4_TimerCounter0*) Atmega32U4_TimerCounter0_Address,
 	// TC1
 	.tc1 = (Atmega32U4_TimerCounter1*) Atmega32U4_TimerCounter1_Address,
 	// TC3
 	.tc3 = (Atmega32U4_TimerCounter3*) Atmega32U4_TimerCounter3_Address,
-	// TC0
-	.tc0 = (Atmega32U4_TimerCounter0*) Atmega32U4_TimerCounter0_Address,
+	// TC4
+	.tc4 = (Atmega32U4_TimerCounter4*) Atmega32U4_TimerCounter4_Address,
 	// TWI
 	.twi = (Atmega32U4_TwoWireSerialInterface*) Atmega32U4_TwoWireSerialInterface_Address,
 	// USART1

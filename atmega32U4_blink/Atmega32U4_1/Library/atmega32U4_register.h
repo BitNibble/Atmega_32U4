@@ -33,35 +33,20 @@ typedef union {
 // 0x21 - Reserved
 // 0x22 - Reserved
 // 0x23 - PINB (U_byte)
-typedef U_byte PINB_type;
 // 0x24 - DDRB (U_byte)
-typedef U_byte DDRB_type;
 // 0x25 - PORTB (U_byte)
-typedef U_byte PORTB_type;
 // 0x26 - PINC (U_byte)
-typedef U_byte PINC_type;
 // 0x27 - DDRC (U_byte)
-typedef U_byte DDRC_type;
 // 0x28 - PORTC (U_byte)
-typedef U_byte PORTC_type;
 // 0x29 - PIND (U_byte)
-typedef U_byte PIND_type;
 // 0x2A - DDRD (U_byte)
-typedef U_byte DDRD_type;
 // 0x2B - PORTD (U_byte)
-typedef U_byte PORTD_type;
 // 0x2C - PINE (U_byte)
-typedef U_byte PINE_type;
 // 0x2D - DDRE (U_byte)
-typedef U_byte DDRE_type;
 // 0x2E - PORTE (U_byte)
-typedef U_byte PORTE_type;
 // 0x2F - PINF (U_byte)
-typedef U_byte PINF_type;
 // 0x30 - DDRF (U_byte)
-typedef U_byte DDRF_type;
 // 0x31 - PORTF (U_byte)
-typedef U_byte PORTF_type;
 // 0x32 - Reserved
 // 0x33 - Reserved
 // 0x34 - Reserved
@@ -150,7 +135,6 @@ typedef union {
 	uint8_t var;
 } EIMSK_type;
 // 0x3E - GPIOR0 (General Purpose IO Register 0) (U_byte)
-typedef U_byte GPIOR0_type;
 // 0x3F - EECR (EEPROM Control Register)
 typedef union {
 	struct {
@@ -165,13 +149,8 @@ typedef union {
 	uint8_t var;
 } EECR_type;
 // 0x40 - EEDR (EEPROM Data Register) (U_byte)
-typedef U_byte EEDR_type;
-
-
-
 // 0x41 - EEARL (EEPROM Address Register Low) (U_byte)
-typedef U_byte EEARL_type;
-// 0x42 - EEARH (EEPROM Address Register High) (U_byte)
+// 0x42 - EEARH (EEPROM Address Register High)
 typedef union {
 	struct {
 		uint8_t eearh : 4;
@@ -182,14 +161,11 @@ typedef union {
 // EEAR (EEPROM Address Register)
 typedef union {
 	struct {
-		EEARL_type l;
+		U_byte l;
 		EEARH_type h;
 	} par;
 	uint16_t var;
 } EEAR_type;
-
-
-
 // 0x43 - GTCCR (General Timer/Counter Control Register)
 typedef union {
 	struct {
@@ -225,11 +201,8 @@ typedef union {
     uint8_t var;
 } TCCR0B_type;
 // 0x46 - TCNT0 (Timer/Counter0) (U_byte)
-typedef U_byte TCNT0_type;
 // 0x47 - OCR0A (Output Compare Register 0 A) (U_byte)
-typedef U_byte OCR0A_type;
 // 0x48 - OCR0B (Output Compare Register 0 B) (U_byte)
-typedef U_byte OCR0B_type;
 // 0x49 - PLLCSR (PLL Control and Status Register)
 typedef union {
 	struct {
@@ -242,9 +215,7 @@ typedef union {
 	uint8_t var;
 } PLLCSR_type;
 // 0x4A - GPIOR1 (General Purpose I/O Register 1) (U_byte)
-typedef U_byte GPIOR1_type;
 // 0x4B - GPIOR2 (General Purpose I/O Register 2) (U_byte)
-typedef U_byte GPIOR2_type;
 // 0x4C - SPCR (SPI Control Register)
 typedef union {
 	struct {
@@ -270,7 +241,6 @@ typedef union {
 	uint8_t var;
 } SPSR_type;
 // 0x4E - SPDR (SPI Data Register) (U_byte)
-typedef U_byte SPDR_type;
 // 0x4F - Reserved
 // 0x50 - ACSR (Analog Comparator Control and Status Register)
 typedef union {
@@ -372,18 +342,9 @@ typedef union {
 	uint8_t var;
 } RAMPZ_type;
 // 0x5C - Reserved
-
-
-
 // 0x5D - SPL (Stack Pointer Low Byte) (U_byte)
-typedef U_byte SPL_type;
 // 0x5E - SPH (Stack Pointer High Byte) (U_byte)
-typedef U_byte SPH_type;
-// SP (Stack Pointer)
-typedef U_word SP_type;
-
-
-
+// SP (Stack Pointer) (U_word)
 // 0x5F - SREG (Status Register)
 typedef union {
 	struct {
@@ -450,7 +411,6 @@ typedef union {
 	uint8_t var;
 } PRR1_type;
 // 0x66 - OSCAL (U_byte)
-typedef U_byte OSCAL_type;
 // 0x67 - RCCTRL
 typedef union {
 	struct {
@@ -556,18 +516,9 @@ typedef union {
 // 0x75 - Reserved
 // 0x76 - Reserved
 // 0x77 - Reserved
-
-
-
 // 0x78 - ADCL (ADC Data Register Low byte) (U_byte)
-typedef U_byte ADCL_type;
 // 0x79 - ADCH (ADC Data Register High byte) (U_byte)
-typedef U_byte ADCH_type;
-// ADC (ADC Data Register)
-typedef U_word ADC_type;
-
-
-
+// ADC (ADC Data Register) (U_word)
 // 0x7A - ADCSRA (ADC Control and Status Register A)
 typedef union {
 	struct {
@@ -671,54 +622,21 @@ typedef union {
 	uint8_t var;
 } TCCR1C_type;
 // 0x83 - Reserved
-
-
-
 // 0x84 - TCNT1L (Timer/Counter1 Low byte) (U_byte)
-typedef U_byte TCNT1L_type;
 // 0x85 - TCNT1H (Timer/Counter1 High byte) (U_byte)
-typedef U_byte TCNT1H_type;
-// TCNT1 (Timer/Counter1)
-typedef U_word TCNT1_type;
-
-
-
+// TCNT1 (Timer/Counter1) (U_word)
 // 0x86 - ICR1L (Input Capture Register 1 Low byte) (U_byte)
-typedef U_byte ICR1L_type;
 // 0x87 - ICR1H (Input Capture Register 1 High byte) (U_byte)
-typedef U_byte ICR1H_type;
-// ICR1 (Input Capture Register 1)
-typedef U_word ICR1_type;
-
-
-
+// ICR1 (Input Capture Register 1) (U_word)
 // 0x88 - OCR1AL (Output Compare Register 1 A Low byte) (U_byte)
-typedef U_byte OCR1AL_type;
 // 0x89 - OCR1AH (Output Compare Register 1 A High byte) (U_byte)
-typedef U_byte OCR1AH_type;
-// OCR1A (Output Compare Register 1 A)
-typedef U_word OCR1A_type;
-
-
-
+// OCR1A (Output Compare Register 1 A) (U_word)
 // 0x8A - OCR1BL (Output Compare Register 1 B Low byte) (U_byte)
-typedef U_byte OCR1BL_type;
 // 0x8B - OCR1BH (Output Compare Register 1 B High byte) (U_byte)
-typedef U_byte OCR1BH_type;
-// OCR1B (Output Compare Register 1 B)
-typedef U_word OCR1B_type;
-
-
-
+// OCR1B (Output Compare Register 1 B) (U_word)
 // 0x8C - OCR1CL (Output Compare Register 1 C Low byte) (U_byte)
-typedef U_byte OCR1CL_type;
 // 0x8D - OCR1CH (Output Compare Register 1 C High byte) (U_byte)
-typedef U_byte OCR1CH_type;
-// OCR1C (Output Compare Register 1 C)
-typedef U_word OCR1C_type;
-
-
-
+// OCR1C (Output Compare Register 1 C) (U_word)
 // 0x8E - Reserved
 // 0x8F - Reserved
 // 0x90 - TCCR3A (Timer/Counter3 Control Register A)
@@ -756,54 +674,21 @@ typedef union {
 	uint8_t var;
 } TCCR3C_type;
 // 0x93 - Reserved
-
-
-
 // 0x94 - TCNT3L (Timer/Counter3 Low byte) (U_byte)
-typedef U_byte TCNT3L_type;
 // 0x95 - TCNT3H (Timer/Counter3 High byte) (U_byte)
-typedef U_byte TCNT3H_type;
-// TCNT3H (Timer/Counter3)
-typedef U_word TCNT3_type;
-
-
-
+// TCNT3H (Timer/Counter3) (U_word)
 // 0x96 - ICR3L (Input Capture Register 3 Low byte) (U_byte)
-typedef U_byte ICR3L_type;
 // 0x97 - ICR3H (Input Capture Register 3 High byte) (U_byte)
-typedef U_byte ICR3H_type;
-// ICR3 (Input Capture Register 3)
-typedef U_word ICR3_type;
-
-
-
+// ICR3 (Input Capture Register 3) (U_word)
 // 0x98 - OCR3AL (Output Compare Register 3 A Low byte) (U_byte)
-typedef U_byte OCR3AL_type;
 // 0x99 - OCR3AH (Output Compare Register 3 A High byte) (U_byte)
-typedef U_byte OCR3AH_type;
-// OCR3A (Output Compare Register 3 A)
-typedef U_word OCR3A_type;
-
-
-
+// OCR3A (Output Compare Register 3 A) (U_word)
 // 0x9A - OCR3BL (Output Compare Register 3 B Low byte) (U_byte)
-typedef U_byte OCR3BL_type;
 // 0x9B - OCR3BH (Output Compare Register 3 B High byte) (U_byte)
-typedef U_byte OCR3BH_type;
-// OCR3B (Output Compare Register 3 B)
-typedef U_word OCR3B_type;
-
-
-
+// OCR3B (Output Compare Register 3 B) (U_word)
 // 0x9C - OCR3CL (Output Compare Register 3 C Low byte) (U_byte)
-typedef U_byte OCR3CL_type;
 // 0x9D - OCR3CH (Output Compare Register 3 C High byte) (U_byte)
-typedef U_byte OCR3CH_type;
-// OCR3C (Output Compare Register 3 C)
-typedef U_word OCR3C_type;
-
-
-
+// OCR3C (Output Compare Register 3 C) (U_word)
 // 0x9E - Reserved
 // 0x9F - Reserved
 // 0xA0 - Reserved
@@ -831,7 +716,6 @@ typedef U_word OCR3C_type;
 // 0xB6 - Reserved
 // 0xB7 - Reserved
 // 0xB8 - TWBR (Two-Wire Serial Interface Bit Rate Register) (U_byte)
-typedef U_byte TWBR_type;
 // 0xB9 - TWSR (Two-Wire Serial Interface Status Register)
 typedef union {
 	struct {
@@ -854,7 +738,6 @@ typedef union {
 	uint8_t var;
 } TWAR_type;
 // 0xBB - TWDR (Two-Wire Serial Interface Data Register) (U_byte)
-typedef U_byte TWDR_type;
 // 0xBC - TWCR (Two-Wire Serial Interface Control Register)
 typedef union {
 	struct {
@@ -877,12 +760,8 @@ typedef union {
 	} par;
 	uint8_t var;
 } TWAMR_type;
-
-
-
 // 0xBE - TCNT4L (Timer/Counter4) (U_byte)
-typedef U_byte TCNT4L_type;
-// 0xBF - TCNT4H (Timer/Counter4) (U_byte)
+// 0xBF - TCNT4H (Timer/Counter4)
 typedef union {
 	struct {
 		uint8_t tc4h : 3;
@@ -893,14 +772,11 @@ typedef union {
 // TCNT4 (Timer/Counter4)
 typedef union {
 	struct {
-		TCNT4L_type l;
+		U_byte l;
 		TCNT4H_type h;
 	} par;
 	uint16_t var;	
 } TCNT4_type; 
-
-
-
 // 0xC0 - TCCR4A (Timer/Counter4 Control Register A)
 typedef union {
 	struct {
@@ -1041,12 +917,8 @@ typedef union {
 	} par;
 	uint8_t var;
 } UCSR1D_type;
-
-
-
 // 0xCC - UBRR1L (USART Baud Rate Register Low) (U_byte)
-typedef U_byte UBRR1L_type;
-// 0xCD - UBRR1H (USART Baud Rate Register High) (U_byte)
+// 0xCD - UBRR1H (USART Baud Rate Register High)
 typedef union {
 	struct {
 		uint8_t brr1h : 4;
@@ -1057,24 +929,16 @@ typedef union {
 // UBRR1 (USART Baud Rate Register)
 typedef union {
 	struct {
-		UBRR1L_type l;
+		U_byte l;
 		UBRR1H_type h;
 	} par;
 	uint16_t var;	
 } UBRR1_type;
-
-
-
 // 0xCE - UDR1 (USART I/O Data Register) (U_byte)
-typedef U_byte UDR1_type;
 // 0xCF - OCR4A (Output Compare Register 4 A) (U_byte)
-typedef U_byte OCR4A_type;
 // 0xD0 - OCR4B (Output Compare Register 4 B) (U_byte)
-typedef U_byte OCR4B_type;
 // 0xD1 - OCR4C (Output Compare Register 4 C) (U_byte)
-typedef U_byte OCR4C_type;
 // 0xD2 - OCR4D (Output Compare Register 4 D) (U_byte)
-typedef U_byte OCR4D_type;
 // 0xD3 - Reserved
 // 0xD4 - DT4
 typedef union {
@@ -1175,11 +1039,7 @@ typedef union {
 	} par;
 	uint8_t var;
 } UDADDR_type;
-
-
-
 // 0xE4 - UDFNUML (U_byte)
-typedef U_byte UDFNUML_type;
 // 0xE5 - UDFNUMH
 typedef union {
 	struct {
@@ -1191,14 +1051,11 @@ typedef union {
 // UDFNUM
 typedef union {
 	struct {
-		UDFNUML_type l;
+		U_byte l;
 		UDFNUMH_type h;
 	} par;
 	uint16_t var;	
 } UDFNUM_type;
-
-
-
 // 0xE6 - UDMFN
 typedef union {
 	struct {
@@ -1306,12 +1163,7 @@ typedef union {
 	uint8_t var;
 } UEIENX_type;
 // 0xF1 - UEDATX (U_byte)
-typedef U_byte UEDATX_type;
-
-
-
 // 0xF2 - UEBCLX (U_byte)
-typedef U_byte UEBCLX_type;
 // 0xF3 - UEBCHX
 typedef union {
 	struct {
@@ -1323,14 +1175,11 @@ typedef union {
 // UEBC_X
 typedef union {
 	struct {
-		UEBCLX_type l;
+		U_byte l;
 		UEBCHX_type h;
 	} par;
 	uint16_t var;	
 } UEBC_X_type;
-
-
-
 // 0xF4 - UEINT
 typedef union {
 	struct {
