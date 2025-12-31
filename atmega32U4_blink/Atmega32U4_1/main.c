@@ -45,6 +45,7 @@ void adc_disable(void){
 }
 
 uint16_t adc_read(void){
+	//uint16_t adc_value = dev()->adc->adc.var;
 	uint16_t adc_value = dev()->adc->adc.par.l.var;
 	adc_value |= (dev()->adc->adc.par.h.var << 8);
 	return adc_value;
@@ -301,6 +302,9 @@ int main(void) {
 	dev()->portf->ddr.var = 0;
 	dev()->portf->port.var = 255;
 	
+	//dev()->cpu->sreg.par.i = 1;
+	//adc_interrupt_enable();
+	
 	adc_select_aref(1);
 	adc_select_single_ended_input(0);
 	adc_select_prescaler(8);
@@ -311,7 +315,8 @@ int main(void) {
 	
 	tc1()->callback.compa_vect = toggle;
 	tc1_enable(4,2);
-	tc1()->start(128);
+	tc1()->compareA(1200);
+	tc1()->start(256);
 
 	while (1) {
 		

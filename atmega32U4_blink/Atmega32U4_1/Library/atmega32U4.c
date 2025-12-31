@@ -9,7 +9,7 @@ Date:     26092025
 #include "atmega32U4.h"
 
 /*** Internal State ***/
-static ATMEGA32U4 atmega32u4_setup = {
+static dev_atmega32u4 atmega32u4_setup = {
 	// GPWR
 	.gpiar = (Atmega32U4_GPIAR*) Atmega32U4_GPIAR_Address,
 	// AC
@@ -58,7 +58,7 @@ static ATMEGA32U4 atmega32u4_setup = {
 	.wdt = (Atmega32U4_WatchdogTimer*) Atmega32U4_WatchdogTimer_Address,
 };
 
-ATMEGA32U4* dev(void) { return (ATMEGA32U4*) &atmega32u4_setup; }
+dev_atmega32u4* dev(void) { return (dev_atmega32u4*) &atmega32u4_setup; }
 
 // COMMON
 uint16_t ReadHLByte(U_word reg)

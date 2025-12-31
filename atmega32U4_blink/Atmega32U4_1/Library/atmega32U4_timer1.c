@@ -57,6 +57,9 @@ void tc1_enable(unsigned char wavegenmode, unsigned char interrupt)
 	
 	// Power up Timer 1
 	dev()->cpu->prr0.var &= ~(1 << 3); // 0n
+	
+	// Power up ADC
+	dev()->cpu->prr0.var &= ~(1 << 0); // 0n
 
 	/* Clear Waveform Generation Mode */
 	TIMER_COUNTER1_clear_wavegenmode();
@@ -123,7 +126,7 @@ void TIMER_COUNTER1_interrupt(unsigned char interrupt)
         default:
 			break;
     }
-	dev()->cpu->sreg.var |= 1 << 7;
+	dev()->cpu->sreg.par.i = 1;
 }
 void TIMER_COUNTER1_clear_interrupt(void)
 {

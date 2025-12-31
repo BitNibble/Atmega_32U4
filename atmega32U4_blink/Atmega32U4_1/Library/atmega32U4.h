@@ -59,10 +59,10 @@ typedef struct {
 	Atmega32U4_Usart1* const usart1;
 	Atmega32U4_UsbDeviceRegister* const usb_device;
 	Atmega32U4_WatchdogTimer* const wdt;
-} ATMEGA32U4;
+} dev_atmega32u4;
 
 /*** Global Header ***/
-ATMEGA32U4* dev(void);
+dev_atmega32u4* dev(void);
 
 /*** Common ***/
 uint16_t ReadHLByte(U_word reg);
