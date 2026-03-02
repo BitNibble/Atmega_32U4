@@ -63,23 +63,23 @@ dev_atmega32u4* dev(void) { return (dev_atmega32u4*) &atmega32u4_setup; }
 // COMMON
 uint16_t ReadHLByte(U_word reg)
 {
-	return (reg.par.h.var << 8) | reg.par.l.var;
+	return (reg.par.h << 8) | reg.par.l;
 }
 
 uint16_t ReadLHByte(U_word reg)
 {
-	return (reg.par.l.var << 8) | reg.par.h.var;
+	return (reg.par.l << 8) | reg.par.h;
 }
 
 U_word WriteHLByte(uint16_t val) // AVR normal little endian
 {
-	U_word reg; reg.par.h.var = (val >> 8); reg.par.l.var = val;
+	U_word reg; reg.par.h = (val >> 8); reg.par.l = val;
 	return reg;
 }
 
 U_word WriteLHByte(uint16_t val)
 {
-	U_word reg; reg.par.l.var = (val >> 8); reg.par.h.var = val;
+	U_word reg; reg.par.l = (val >> 8); reg.par.h = val;
 	return reg;
 }
 

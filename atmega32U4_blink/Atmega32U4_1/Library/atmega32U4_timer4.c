@@ -176,23 +176,23 @@ void TIMER_COUNTER4_clear_compoutmode(void)
 /*** Compare Registers ***/
 void TIMER_COUNTER4_compareA(uint16_t compare){
 	U_word hl = WriteHLByte(compare);
-	dev()->tc4->tc4h.var = hl.par.h.var;
-	dev()->tc4->ocr4a.var = hl.par.l.var;
+	dev()->tc4->tc4h.var = hl.par.h;
+	dev()->tc4->ocr4a.var = hl.par.l;
 }
 void TIMER_COUNTER4_compareB(uint16_t compare){
 	U_word hl = WriteHLByte(compare);
-	dev()->tc4->tc4h.var = hl.par.h.var;
-	dev()->tc4->ocr4b.var = hl.par.l.var;
+	dev()->tc4->tc4h.var = hl.par.h;
+	dev()->tc4->ocr4b.var = hl.par.l;
 }
 void TIMER_COUNTER4_compareC(uint16_t compare){
 	U_word hl = WriteHLByte(compare);
-	dev()->tc4->tc4h.var = hl.par.h.var;
-	dev()->tc4->ocr4c.var = hl.par.l.var;
+	dev()->tc4->tc4h.var = hl.par.h;
+	dev()->tc4->ocr4c.var = hl.par.l;
 }
 void TIMER_COUNTER4_compareD(uint16_t compare){
 	U_word hl = WriteHLByte(compare);
-	dev()->tc4->tc4h.var = hl.par.h.var;
-	dev()->tc4->ocr4d.var = hl.par.l.var; 
+	dev()->tc4->tc4h.var = hl.par.h;
+	dev()->tc4->ocr4d.var = hl.par.l; 
 }
 
 /*** Start / Stop ***/

@@ -46,8 +46,8 @@ void adc_disable(void){
 
 uint16_t adc_read(void){
 	//uint16_t adc_value = dev()->adc->adc.var;
-	uint16_t adc_value = dev()->adc->adc.par.l.var;
-	adc_value |= (dev()->adc->adc.par.h.var << 8);
+	uint16_t adc_value = dev()->adc->adc.par.l;
+	adc_value |= (dev()->adc->adc.par.h << 8);
 	return adc_value;
 }
 
@@ -267,8 +267,8 @@ uint8_t adc_get_prescaler(void){
 }
 
 void adc_select_digital_input(uint16_t hbits){
-	dev()->adc->didr0.var = WriteHLByte(hbits).par.l.var;
-	dev()->adc->didr2.var = WriteHLByte(hbits).par.h.var;
+	dev()->adc->didr0.var = WriteHLByte(hbits).par.l;
+	dev()->adc->didr2.var = WriteHLByte(hbits).par.h;
 }
 
 void adc_interrupt_enable(void){
