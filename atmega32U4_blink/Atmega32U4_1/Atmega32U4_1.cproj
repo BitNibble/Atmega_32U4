@@ -176,18 +176,6 @@
     <Compile Include="Library\74hc595.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Library\atmega32U4.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Library\atmega32U4_instance.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Library\atmega32U4_register.h">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="Library\atmega32U4_timer0.c">
       <SubType>compile</SubType>
     </Compile>
@@ -216,6 +204,12 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\atmega32U4_twi.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32U4_uart.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32U4_uart.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\atmega_eeprom.c">
@@ -270,6 +264,18 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\lcd2p.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\mega32u4.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\mega32u4.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\mega32u4_instance.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\mega32u4_register.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\rotenc.c">

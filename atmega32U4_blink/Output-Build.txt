@@ -1,125 +1,16 @@
-﻿------ Rebuild All started: Project: Atmega32U4_1, Configuration: Debug AVR ------
+﻿------ Clean started: Project: Atmega32U4_1, Configuration: Debug AVR ------
 Build started.
 Project "Atmega32U4_1.cproj" (Clean target(s)):
-Target "Clean" in file "C:\Program Files (x86)\Atmel\Studio\7.0\Vs\Compiler.targets" from project "D:\Embedded\Atmega_32U4\atmega32U4_blink\Atmega32U4_1\Atmega32U4_1.cproj" (entry point):
+Target "Clean" in file "C:\Program Files (x86)\Atmel\Studio\7.0\Vs\Compiler.targets" from project "C:\Embedded\Atmega_32U4\atmega32U4_blink\Atmega32U4_1\Atmega32U4_1.cproj" (entry point):
 	Task "RunCompilerTask"
 		Shell Utils Path C:\Program Files (x86)\Atmel\Studio\7.0\shellUtils
 		C:\Program Files (x86)\Atmel\Studio\7.0\shellUtils\make.exe clean 
-		rm -rf  Library/74hc595.o Library/atmega32U4.o Library/atmega32U4_timer0.o Library/atmega32U4_timer1.o Library/atmega32U4_timer3.o Library/atmega32U4_timer4.o Library/atmega32U4_twi.o Library/atmega_eeprom.o Library/buffer.o Library/clock.o Library/explode.o Library/function.o Library/hx711.o Library/keypad.o Library/lcd.o Library/lcd2p.o Library/rotenc.o Library/watch.o Library/znpid.o main.o   
-		rm -rf  Library/74hc595.d Library/atmega32U4.d Library/atmega32U4_timer0.d Library/atmega32U4_timer1.d Library/atmega32U4_timer3.d Library/atmega32U4_timer4.d Library/atmega32U4_twi.d Library/atmega_eeprom.d Library/buffer.d Library/clock.d Library/explode.d Library/function.d Library/hx711.d Library/keypad.d Library/lcd.d Library/lcd2p.d Library/rotenc.d Library/watch.d Library/znpid.d main.d   
+		rm -rf  Library/74hc595.o Library/atmega32U4_timer0.o Library/atmega32U4_timer1.o Library/atmega32U4_timer3.o Library/atmega32U4_timer4.o Library/atmega32U4_twi.o Library/atmega_eeprom.o Library/buffer.o Library/clock.o Library/explode.o Library/function.o Library/hx711.o Library/keypad.o Library/lcd.o Library/lcd2p.o Library/mega32u4.o Library/rotenc.o Library/watch.o Library/znpid.o main.o   
+		rm -rf  Library/74hc595.d Library/atmega32U4_timer0.d Library/atmega32U4_timer1.d Library/atmega32U4_timer3.d Library/atmega32U4_timer4.d Library/atmega32U4_twi.d Library/atmega_eeprom.d Library/buffer.d Library/clock.d Library/explode.d Library/function.d Library/hx711.d Library/keypad.d Library/lcd.d Library/lcd2p.d Library/mega32u4.d Library/rotenc.d Library/watch.d Library/znpid.d main.d   
 		rm -rf "Atmega32U4_1.elf" "Atmega32U4_1.hex" "Atmega32U4_1.eep" "Atmega32U4_1.map" "Atmega32U4_1.usersignatures" "Atmega32U4_1.a"  "Atmega32U4_1.lss"
 	Done executing task "RunCompilerTask".
 Done building target "Clean" in project "Atmega32U4_1.cproj".
 Done building project "Atmega32U4_1.cproj".
 
 Build succeeded.
------- Rebuild All started: Project: Atmega32U4_1, Configuration: Debug AVR ------
-Build started.
-Project "Atmega32U4_1.cproj" (default targets):
-Target "PreBuildEvent" skipped, due to false condition; ('$(PreBuildEvent)'!='') was evaluated as (''!='').
-Target "CoreBuild" in file "C:\Program Files (x86)\Atmel\Studio\7.0\Vs\Compiler.targets" from project "D:\Embedded\Atmega_32U4\atmega32U4_blink\Atmega32U4_1\Atmega32U4_1.cproj" (target "Build" depends on it):
-	Task "RunCompilerTask"
-		Shell Utils Path C:\Program Files (x86)\Atmel\Studio\7.0\shellUtils
-		C:\Program Files (x86)\Atmel\Studio\7.0\shellUtils\make.exe all --jobs 12 --output-sync 
-		Building file: ../Library/74hc595.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/74hc595.d" -MT"Library/74hc595.d" -MT"Library/74hc595.o"   -o "Library/74hc595.o" "../Library/74hc595.c" 
-		Finished building: ../Library/74hc595.c
-		Building file: ../Library/atmega32U4.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/atmega32U4.d" -MT"Library/atmega32U4.d" -MT"Library/atmega32U4.o"   -o "Library/atmega32U4.o" "../Library/atmega32U4.c" 
-		Finished building: ../Library/atmega32U4.c
-		Building file: ../Library/atmega32U4_timer0.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/atmega32U4_timer0.d" -MT"Library/atmega32U4_timer0.d" -MT"Library/atmega32U4_timer0.o"   -o "Library/atmega32U4_timer0.o" "../Library/atmega32U4_timer0.c" 
-		Finished building: ../Library/atmega32U4_timer0.c
-		Building file: ../Library/atmega32U4_timer1.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/atmega32U4_timer1.d" -MT"Library/atmega32U4_timer1.d" -MT"Library/atmega32U4_timer1.o"   -o "Library/atmega32U4_timer1.o" "../Library/atmega32U4_timer1.c" 
-		Finished building: ../Library/atmega32U4_timer1.c
-		Building file: ../Library/atmega32U4_twi.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/atmega32U4_twi.d" -MT"Library/atmega32U4_twi.d" -MT"Library/atmega32U4_twi.o"   -o "Library/atmega32U4_twi.o" "../Library/atmega32U4_twi.c" 
-		Finished building: ../Library/atmega32U4_twi.c
-		Building file: ../Library/atmega_eeprom.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/atmega_eeprom.d" -MT"Library/atmega_eeprom.d" -MT"Library/atmega_eeprom.o"   -o "Library/atmega_eeprom.o" "../Library/atmega_eeprom.c" 
-		Finished building: ../Library/atmega_eeprom.c
-		Building file: ../Library/atmega32U4_timer3.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/atmega32U4_timer3.d" -MT"Library/atmega32U4_timer3.d" -MT"Library/atmega32U4_timer3.o"   -o "Library/atmega32U4_timer3.o" "../Library/atmega32U4_timer3.c" 
-		Finished building: ../Library/atmega32U4_timer3.c
-		Building file: ../Library/atmega32U4_timer4.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/atmega32U4_timer4.d" -MT"Library/atmega32U4_timer4.d" -MT"Library/atmega32U4_timer4.o"   -o "Library/atmega32U4_timer4.o" "../Library/atmega32U4_timer4.c" 
-		Finished building: ../Library/atmega32U4_timer4.c
-		Building file: ../Library/buffer.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/buffer.d" -MT"Library/buffer.d" -MT"Library/buffer.o"   -o "Library/buffer.o" "../Library/buffer.c" 
-		Finished building: ../Library/buffer.c
-		Building file: ../Library/explode.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/explode.d" -MT"Library/explode.d" -MT"Library/explode.o"   -o "Library/explode.o" "../Library/explode.c" 
-		Finished building: ../Library/explode.c
-		Building file: ../Library/clock.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/clock.d" -MT"Library/clock.d" -MT"Library/clock.o"   -o "Library/clock.o" "../Library/clock.c" 
-		Finished building: ../Library/clock.c
-		Building file: ../Library/function.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/function.d" -MT"Library/function.d" -MT"Library/function.o"   -o "Library/function.o" "../Library/function.c" 
-		Finished building: ../Library/function.c
-		Building file: ../Library/hx711.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/hx711.d" -MT"Library/hx711.d" -MT"Library/hx711.o"   -o "Library/hx711.o" "../Library/hx711.c" 
-		Finished building: ../Library/hx711.c
-		Building file: ../Library/keypad.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/keypad.d" -MT"Library/keypad.d" -MT"Library/keypad.o"   -o "Library/keypad.o" "../Library/keypad.c" 
-		Finished building: ../Library/keypad.c
-		Building file: ../Library/lcd2p.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/lcd2p.d" -MT"Library/lcd2p.d" -MT"Library/lcd2p.o"   -o "Library/lcd2p.o" "../Library/lcd2p.c" 
-		Finished building: ../Library/lcd2p.c
-		Building file: ../Library/rotenc.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/rotenc.d" -MT"Library/rotenc.d" -MT"Library/rotenc.o"   -o "Library/rotenc.o" "../Library/rotenc.c" 
-		Finished building: ../Library/rotenc.c
-		Building file: ../Library/lcd.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/lcd.d" -MT"Library/lcd.d" -MT"Library/lcd.o"   -o "Library/lcd.o" "../Library/lcd.c" 
-		Finished building: ../Library/lcd.c
-		Building file: ../Library/watch.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/watch.d" -MT"Library/watch.d" -MT"Library/watch.o"   -o "Library/watch.o" "../Library/watch.c" 
-		Finished building: ../Library/watch.c
-		Building file: ../Library/znpid.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "Library/znpid.d" -MT"Library/znpid.d" -MT"Library/znpid.o"   -o "Library/znpid.o" "../Library/znpid.c" 
-		Finished building: ../Library/znpid.c
-		Building file: .././main.c
-		Invoking: XC8 C Compiler : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe"  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "main.d" -MT"main.d" -MT"main.o"   -o "main.o" ".././main.c" 
-		Finished building: .././main.c
-		Building target: Atmega32U4_1.elf
-		Invoking:  XC8 C Linker : 0.0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\xc8-cc.exe" -o Atmega32U4_1.elf  Library/74hc595.o Library/atmega32U4.o Library/atmega32U4_timer0.o Library/atmega32U4_timer1.o Library/atmega32U4_timer3.o Library/atmega32U4_timer4.o Library/atmega32U4_twi.o Library/atmega_eeprom.o Library/buffer.o Library/clock.o Library/explode.o Library/function.o Library/hx711.o Library/keypad.o Library/lcd.o Library/lcd2p.o Library/rotenc.o Library/watch.o Library/znpid.o main.o   -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -Wl,-Map="Atmega32U4_1.map" -funsigned-char -funsigned-bitfields -Wl,--start-group -Wl,-lm  -Wl,--end-group -Wl,-L"../Library"  -Wl,--gc-sections -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums --memorysummary,memoryfile.xml  
-		Info: Loading file: c:\program files\microchip\xc8\v3.10\avr\avr\bin\../lib\ldscripts/avr5.xn
-		Finished building target: Atmega32U4_1.elf
-		"C:\Program Files\Microchip\xc8\v3.10\bin\avr-objcopy.exe" -O ihex -R .eeprom -R .fuse -R .lock -R .signature -R .user_signatures  "Atmega32U4_1.elf" "Atmega32U4_1.hex"
-		"C:\Program Files\Microchip\xc8\v3.10\bin\avr-objcopy.exe" -j .eeprom --set-section-flags=.eeprom=alloc,load --change-section-lma .eeprom=0 --no-change-warnings -O ihex "Atmega32U4_1.elf" "Atmega32U4_1.eep" || exit 0
-		"C:\Program Files\Microchip\xc8\v3.10\bin\avr-objdump.exe" -h -S "Atmega32U4_1.elf" > "Atmega32U4_1.lss"
-	Done executing task "RunCompilerTask".
-	Task "RunOutputFileVerifyTask"
-				Program Memory Usage 	:	9128 bytes   27,9 % Full
-				Data Memory Usage 		:	190 bytes   7,4 % Full
-				Warning: Memory Usage estimation may not be accurate if there are sections other than .text sections in ELF file
-	Done executing task "RunOutputFileVerifyTask".
-Done building target "CoreBuild" in project "Atmega32U4_1.cproj".
-Target "PostBuildEvent" skipped, due to false condition; ('$(PostBuildEvent)' != '') was evaluated as ('' != '').
-Target "Build" in file "C:\Program Files (x86)\Atmel\Studio\7.0\Vs\Avr.common.targets" from project "D:\Embedded\Atmega_32U4\atmega32U4_blink\Atmega32U4_1\Atmega32U4_1.cproj" (entry point):
-Done building target "Build" in project "Atmega32U4_1.cproj".
-Done building project "Atmega32U4_1.cproj".
-
-Build succeeded.
-========== Rebuild All: 1 succeeded, 0 failed, 0 skipped ==========
+========== Clean: 1 succeeded, 0 failed, 0 skipped ==========

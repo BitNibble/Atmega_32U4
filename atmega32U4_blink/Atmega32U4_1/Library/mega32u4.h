@@ -1,26 +1,26 @@
 /********************************************************************
-	ATMEGA 32U4 MAPPING
+ATMEGA 32U4 MAPPING
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32U4
 Date:     26092025
 ********************************************************************/
 #ifndef _ATMEGA32U4_H_
-	#define _ATMEGA32U4_H_
-	
+#define _ATMEGA32U4_H_
+
 /*** Compiler ***/
 #if (__GNUC__ * 100 + __GNUC_MINOR__) < 304
-	#error "This library requires AVR-GCC 3.4 or later, update to newer AVR-GCC compiler !"
+#error "This library requires AVR-GCC 3.4 or later, update to newer AVR-GCC compiler !"
 #endif
 
-/*** Working Frequency ***/
+/*** Working Frequency (Prefer defining F_CPU in Project Compiler Symbols) ***/
 #ifndef F_CPU
-	#define F_CPU 16000000UL
+#define F_CPU 16000000UL
 #endif
 
 /*** Library ***/
 #include <avr/io.h>
-#include "atmega32U4_instance.h"
+#include "mega32u4_instance.h"
 #include <avr/boot.h>
 #include <avr/fuse.h>
 #include <avr/wdt.h>
@@ -59,6 +59,8 @@ typedef struct {
 	Atmega32U4_Usart1* const usart1;
 	Atmega32U4_UsbDeviceRegister* const usb_device;
 	Atmega32U4_WatchdogTimer* const wdt;
+	void (*enable_peripheral)(uint16_t peripheral_base);
+	void (*disable_peripheral)(uint16_t peripheral_base);
 } dev_atmega32u4;
 
 /*** Global Header ***/
@@ -76,7 +78,7 @@ void ByteClear(uint8_t* target, uint8_t clear);
 uint8_t ByteShiftright(uint8_t target, uint8_t shift);
 uint8_t ByteShiftleft(uint8_t target, uint8_t shift);
 /******/
-void ClockPrescalerSelect(volatile uint8_t prescaler);
+void ClockPrescalerSelect(uint8_t prescaler);
 void MoveInterruptsToBoot(void);
 void MoveInterruptsToSram(void);
 

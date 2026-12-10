@@ -1,0 +1,6 @@
+// devices
+//#define PCF8563 0x51			// RTC
+//#define DS1307_ID 0xD0		// I2C DS1307 Device Identifier
+//#define TC74_ID 0x9A			// device address of TC74
+//#define Dev24C02_ID 0xA2		// device address 24C02
+//#define LM73_ID 0x90			// LM73 address temperature sensor

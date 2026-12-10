@@ -1,15 +1,15 @@
 /********************************************************************
-	ATMEGA 32U4 INSTANCE
+ATMEGA 32U4 INSTANCE
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32U4
 Date:     26092025
 ********************************************************************/
 #ifndef _ATMEGA32U4_INSTANCE_H_
-	#define _ATMEGA32U4_INSTANCE_H_
+#define _ATMEGA32U4_INSTANCE_H_
 
 /*** Library ***/
-#include "atmega32U4_register.h"
+#include "mega32u4_register.h"
 #include <avr/sfr_defs.h>
 
 /*** Define & Macro ***/
@@ -108,7 +108,7 @@ typedef volatile struct {
 	U_byte gpior0; // 0x3E
 	uint8_t fill1[11];
 	U_byte gpior1; // 0x4A
-	U_byte gpior2; //0x4B
+	U_byte gpior2; // 0x4B
 	uint8_t fill2[7];
 	SMCR_type smcr; // 0x53
 	MCUSR_type mcusr; // 0x54
@@ -169,7 +169,7 @@ typedef volatile struct {
 typedef volatile struct {
 	U_byte pin; // 0x23
 	U_byte ddr; // 0x24
-	U_byte port; //0x25
+	U_byte port; // 0x25
 } Atmega32U4_PORTB;
 
 // I/O Port (PORTC)
@@ -221,16 +221,18 @@ typedef volatile struct {
 	TIMSK0_type timsk0; // 0x6E
 } Atmega32U4_TimerCounter0;
 
-// Timer/Counter, 16-bit (TC1)
+// Timer/Counter, 16-bit (TC1) (ADDED: GTCCR at 0x43)
 typedef volatile struct {
 	TIFR1_type tifr1; // 0x36
-	uint8_t fill1[56];
+	uint8_t fill1[12];
+	GTCCR_type gtccr; // 0x43
+	uint8_t fill2[43];
 	TIMSK1_type timsk1; // 0x6F
-	uint8_t fill2[16];
+	uint8_t fill3[16];
 	TCCR1A_type tccr1a; // 0x80
 	TCCR1B_type tccr1b; // 0x81
 	TCCR1C_type tccr1c; // 0x82
-	uint8_t fill3;
+	uint8_t fill4;
 	U_word tcnt1; // 0x84 0x85
 	U_word icr1; // 0x86 0x87
 	U_word ocr1a; // 0x88 0x89
@@ -238,16 +240,18 @@ typedef volatile struct {
 	U_word ocr1c; // 0x8C 0x8D
 } Atmega32U4_TimerCounter1;
 
-// Timer/Counter, 16-bit (TC3)
+// Timer/Counter, 16-bit (TC3) (ADDED: GTCCR at 0x43)
 typedef volatile struct {
 	TIFR3_type tifr3; // 0x38
-	uint8_t fill1[56];
+	uint8_t fill1[10];
+	GTCCR_type gtccr; // 0x43
+	uint8_t fill2[45];
 	TIMSK3_type timsk3; // 0x71
-	uint8_t fill2[30];
+	uint8_t fill3[30];
 	TCCR3A_type tccr3a; // 0x90
 	TCCR3B_type tccr3b; // 0x91
 	TCCR3C_type tccr3c; // 0x92
-	uint8_t fill3;
+	uint8_t fill4;
 	U_word tcnt3; // 0x94 0x95
 	U_word icr3; // 0x96 0x97
 	U_word ocr3a; // 0x98 0x99
@@ -255,25 +259,27 @@ typedef volatile struct {
 	U_word ocr3c; // 0x9C 0x9D
 } Atmega32U4_TimerCounter3;
 
-// Timer/Counter, 10-bit (TC4)
+// Timer/Counter, 10-bit (TC4) (ADDED: GTCCR at 0x43)
 typedef volatile struct {
 	TIFR4_type tifr4; // 0x39
-	uint8_t fill1[56];
+	uint8_t fill1[9];
+	GTCCR_type gtccr; // 0x43
+	uint8_t fill2[46];
 	TIMSK4_type timsk4; // 0x72
-	uint8_t fill2[75];
-	TCNT4_type tcnt4; // 0xBE
-	TCNT4H_type tc4h; // 0xBF
+	uint8_t fill3[75];
+	U_byte tcnt4; // 0xBE
+	TC4H_type tc4h; // 0xBF
 	TCCR4A_type tccr4a; // 0xC0
 	TCCR4B_type tccr4b; // 0xC1
 	TCCR4C_type tccr4c; // 0xC2
 	TCCR4D_type tccr4d; // 0xC3
 	TCCR4E_type tccr4e; // 0xC4
-	uint8_t fill3[10];
+	uint8_t fill4[10];
 	U_byte ocr4a; // 0xCF
 	U_byte ocr4b; // 0xD0
 	U_byte ocr4c; // 0xD1
 	U_byte ocr4d; // 0xD2
-	uint8_t fill4;
+	uint8_t fill5;
 	DT4_type dt4; // 0xD4
 } Atmega32U4_TimerCounter4;
 
@@ -304,7 +310,7 @@ typedef volatile struct {
 	USBSTA_type usbsta; // 0xD9
 	USBINT_type usbint; // 0xDA
 	uint8_t fill1[5];
-	UDCON_type udcon; //0xE0
+	UDCON_type udcon; // 0xE0
 	UDINT_type udint; // 0xE1
 	UDIEN_type udien; // 0xE2
 	UDADDR_type udaddr; // 0xE3

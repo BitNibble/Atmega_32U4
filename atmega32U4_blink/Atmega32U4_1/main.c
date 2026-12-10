@@ -5,14 +5,17 @@ License:  GNU General Public License
 Hardware: ATmega
 Date:     03122023
 *************************************************************************/
-#include "atmega32U4.h"
+#include "mega32u4.h"
 #include "atmega32U4_timer1.h"
 
 #define CHANNELS 15
 static volatile uint16_t ADC_CHANNEL[CHANNELS];
 
+static volatile uint16_t target_ocr1a = 7812;
+
 void toggle(void){
 	dev()->portc->port.par.bit7 ^= 1;
+	dev()->tc1->ocr1a.var = target_ocr1a; // Safe: TCNT1 just reset to 0!
 }
 
 uint8_t adc_is_conversion_complete(void){
@@ -298,32 +301,41 @@ uint16_t adc_get_conversion(void){
 }
 
 int main(void) {
+	// 1. Disable Watchdog Timer in case the bootloader left it running!
+	MCUSR = 0;
+	wdt_disable();
+
 	dev()->portc->ddr.par.bit7 = 1;
-	dev()->portf->ddr.var = 0;
-	dev()->portf->port.var = 255;
-	
-	//dev()->cpu->sreg.par.i = 1;
-	//adc_interrupt_enable();
-	
+	dev()->portf->ddr.var = 0x00;
+	dev()->portf->port.var = 0x00;
+
+	dev()->cpu->prr0.var &= ~(1 << PRADC);
+
 	adc_select_aref(1);
-	adc_select_single_ended_input(0);
-	adc_select_prescaler(8);
-	adc_auto_trigger_enable();
-	adc_select_auto_trigger_source(0);
+	adc_select_single_ended_input(0); // PF0 (ADC0)
+	adc_select_prescaler(128);
 	adc_enable();
-	adc_start_first_conversion();
-	
+
 	tc1()->callback.compa_vect = toggle;
-	tc1_enable(4,2);
-	tc1()->compareA(1200);
-	tc1()->start(256);
+	tc1_enable(4, 2);
+	tc1()->compareA(7812); // Fixed 1 Hz blink (16MHz / 1024 / 7812 = 2 toggles/sec = 1 Hz)
+	tc1()->compareA(2812); // Fixed 1 Hz blink (16MHz / 1024 / 7812 = 2 toggles/sec = 1 Hz)
+	tc1()->start(1024);
 
 	while (1) {
-		
-		tc1()->compareA(adc_get_interrupt_conversion());
+		// Single-shot polling (no auto-trigger, no ADIF flag tricks)
+		adc_start_single_conversion();
+		while (adc_is_conversion_in_progress()); // Wait until ADSC becomes 0
+		uint16_t val = adc_read();
 
+		// Scale 0..1023 -> 1500..16845 (steady ~0.5 Hz to ~5 Hz)
+		target_ocr1a = 1500 + (val * 15);
+		//dev()->tc1->ocr1a.var = target_ocr1a;
+		_delay_ms(50); // Only update 20 times/sec so Timer 1 never misses OCR1A!
 	}
 
 	return 0;
 }
+
+
 

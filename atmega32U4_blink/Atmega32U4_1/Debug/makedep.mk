@@ -4,8 +4,6 @@
 
 Library\74hc595.c
 
-Library\atmega32U4.c
-
 Library\atmega32U4_timer0.c
 
 Library\atmega32U4_timer1.c
@@ -15,6 +13,8 @@ Library\atmega32U4_timer3.c
 Library\atmega32U4_timer4.c
 
 Library\atmega32U4_twi.c
+
+Library\atmega32U4_uart.c
 
 Library\atmega_eeprom.c
 
@@ -33,6 +33,8 @@ Library\keypad.c
 Library\lcd.c
 
 Library\lcd2p.c
+
+Library\mega32u4.c
 
 Library\rotenc.c
 

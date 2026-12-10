@@ -1,12 +1,12 @@
 /********************************************************************
-	ATMEGA 32U4 REGISTER
+ATMEGA 32U4 REGISTER
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32U4
 Date:     26092025
 ********************************************************************/
 #ifndef _ATMEGA32U4_REGISTER_H_
-	#define _ATMEGA32U4_REGISTER_H_
+#define _ATMEGA32U4_REGISTER_H_
 
 /*** Library ***/
 #include <stdint.h>
@@ -15,8 +15,8 @@ Date:     26092025
 
 /*** Base Typedef ***/
 typedef union {
-	struct { 
-		uint8_t bit0:1,bit1:1,bit2:1,bit3:1,bit4:1,bit5:1,bit6:1,bit7:1; 
+	struct {
+		uint8_t bit0:1,bit1:1,bit2:1,bit3:1,bit4:1,bit5:1,bit6:1,bit7:1;
 	} par;
 	uint8_t var;
 } U_byte;
@@ -53,7 +53,7 @@ typedef union {
 // 0x35 - TIFR0 (Timer/Counter0 Interrupt Flag Register)
 typedef union {
 	struct {
-		uint8_t tov0 : 1;
+		uint8_t tov0  : 1;
 		uint8_t ocf0a : 1;
 		uint8_t ocf0b : 1;
 		uint8_t       : 5;
@@ -63,13 +63,13 @@ typedef union {
 // 0x36 - TIFR1 (Timer/Counter1 Interrupt Flag Register)
 typedef union {
 	struct {
-		uint8_t tov1 : 1;
+		uint8_t tov1  : 1;
 		uint8_t ocf1a : 1;
 		uint8_t ocf1b : 1;
 		uint8_t ocf1c : 1;
 		uint8_t       : 1;
-		uint8_t icf1 : 1;
-		uint8_t      : 2;
+		uint8_t icf1  : 1;
+		uint8_t       : 2;
 	} par;
 	uint8_t var;
 } TIFR1_type;
@@ -77,22 +77,22 @@ typedef union {
 // 0x38 - TIFR3 (Timer/Counter3 Interrupt Flag Register)
 typedef union {
 	struct {
-		uint8_t tov3 : 1;
+		uint8_t tov3  : 1;
 		uint8_t ocf3a : 1;
 		uint8_t ocf3b : 1;
 		uint8_t ocf3c : 1;
 		uint8_t       : 1;
-		uint8_t icf3 : 1;
-		uint8_t      : 2;
+		uint8_t icf3  : 1;
+		uint8_t       : 2;
 	} par;
 	uint8_t var;
 } TIFR3_type;
 // 0x39 - TIFR4 (Timer/Counter4 Interrupt Flag Register)
 typedef union {
 	struct {
-		uint8_t      : 2;
-		uint8_t tov4 : 1;
-		uint8_t      : 2;
+		uint8_t       : 2;
+		uint8_t tov4  : 1;
+		uint8_t       : 2;
 		uint8_t ocf4b : 1;
 		uint8_t ocf4a : 1;
 		uint8_t ocf4d : 1;
@@ -138,8 +138,8 @@ typedef union {
 // 0x3F - EECR (EEPROM Control Register)
 typedef union {
 	struct {
-		uint8_t eere : 1;
-		uint8_t eepe : 1;
+		uint8_t eere  : 1;
+		uint8_t eepe  : 1;
 		uint8_t eempe : 1;
 		uint8_t eerie : 1;
 		uint8_t eepm0 : 1;
@@ -170,35 +170,35 @@ typedef union {
 typedef union {
 	struct {
 		uint8_t psrsync : 1;
-		uint8_t psrasy : 1;
-		uint8_t     : 5;
-		uint8_t tsm : 1;
+		uint8_t psrasy  : 1;
+		uint8_t         : 5;
+		uint8_t tsm     : 1;
 	} par;
 	uint8_t var;
 } GTCCR_type;
 // 0x44 - TCCR0A (Timer/Counter0 Control Register A)
 typedef union {
-    struct {
-        uint8_t wgm00 : 1;
-        uint8_t wgm01 : 1;
-		uint8_t       : 2;
-        uint8_t com0b0 : 1;
-        uint8_t com0b1 : 1;
-        uint8_t com0a0 : 1;
-        uint8_t com0a1 : 1;
-    } par;
-    uint8_t var;
+	struct {
+		uint8_t wgm00  : 1;
+		uint8_t wgm01  : 1;
+		uint8_t        : 2;
+		uint8_t com0b0 : 1;
+		uint8_t com0b1 : 1;
+		uint8_t com0a0 : 1;
+		uint8_t com0a1 : 1;
+	} par;
+	uint8_t var;
 } TCCR0A_type;
 // 0x45 - TCCR0B (Timer/Counter0 Control Register B)
 typedef union {
-    struct {
-        uint8_t cs0 : 3;
-        uint8_t wgm02 : 1;
+	struct {
+		uint8_t cs0   : 3;
+		uint8_t wgm02 : 1;
 		uint8_t       : 2;
-        uint8_t foc0b : 1;
-        uint8_t foc0a : 1;
-    } par;
-    uint8_t var;
+		uint8_t foc0b : 1;
+		uint8_t foc0a : 1;
+	} par;
+	uint8_t var;
 } TCCR0B_type;
 // 0x46 - TCNT0 (Timer/Counter0) (U_byte)
 // 0x47 - OCR0A (Output Compare Register 0 A) (U_byte)
@@ -206,9 +206,9 @@ typedef union {
 // 0x49 - PLLCSR (PLL Control and Status Register)
 typedef union {
 	struct {
-		uint8_t plock : 1;
-		uint8_t plle  : 1;
-		uint8_t       : 2;
+		uint8_t plock  : 1;
+		uint8_t plle   : 1;
+		uint8_t        : 2;
 		uint8_t pindiv : 1;
 		uint8_t        : 3;
 	} par;
@@ -225,7 +225,7 @@ typedef union {
 		uint8_t cpol : 1;
 		uint8_t mstr : 1;
 		uint8_t dord : 1;
-		uint8_t spe : 1;
+		uint8_t spe  : 1;
 		uint8_t spie : 1;
 	} par;
 	uint8_t var;
@@ -235,8 +235,8 @@ typedef union {
 	struct {
 		uint8_t spi2x : 1;
 		uint8_t       : 5;
-		uint8_t wcol : 1;
-		uint8_t spif : 1;
+		uint8_t wcol  : 1;
+		uint8_t spif  : 1;
 	} par;
 	uint8_t var;
 } SPSR_type;
@@ -247,12 +247,12 @@ typedef union {
 	struct {
 		uint8_t acis0 : 1;
 		uint8_t acis1 : 1;
-		uint8_t acic : 1;
-		uint8_t acie : 1;
-		uint8_t aci : 1;
-		uint8_t aco : 1;
-		uint8_t acbg : 1;
-		uint8_t acd : 1;
+		uint8_t acic  : 1;
+		uint8_t acie  : 1;
+		uint8_t aci   : 1;
+		uint8_t aco   : 1;
+		uint8_t acbg  : 1;
+		uint8_t acd   : 1;
 	} par;
 	uint8_t var;
 } ACSR_type;
@@ -273,8 +273,8 @@ typedef union {
 // 0x52 - PLLFRQ (PLL Frequency Control Register)
 typedef union {
 	struct {
-		uint8_t pdiv0 : 4;
-		uint8_t plltm : 2;
+		uint8_t pdiv0  : 4;
+		uint8_t plltm  : 2;
 		uint8_t pllusb : 1;
 		uint8_t pinmux : 1;
 	} par;
@@ -292,11 +292,11 @@ typedef union {
 // 0x54 - MCUSR (MCU Status Register)
 typedef union {
 	struct {
-		uint8_t porf : 1;
+		uint8_t porf  : 1;
 		uint8_t extrf : 1;
-		uint8_t borf : 1;
-		uint8_t wdrf : 1;
-		uint8_t jtrf : 1;
+		uint8_t borf  : 1;
+		uint8_t wdrf  : 1;
+		uint8_t jtrf  : 1;
 		uint8_t usbrf : 1;
 		uint8_t       : 2;
 	} par;
@@ -305,12 +305,12 @@ typedef union {
 // 0x55 - MCUCR (MCU Control Register)
 typedef union {
 	struct {
-		uint8_t ivce : 1;
+		uint8_t ivce  : 1;
 		uint8_t ivsel : 1;
-		uint8_t : 2;
-		uint8_t pud : 1;
-		uint8_t : 2;
-		uint8_t jtd : 1;
+		uint8_t       : 2;
+		uint8_t pud   : 1;
+		uint8_t       : 2;
+		uint8_t jtd   : 1;
 	} par;
 	uint8_t var;
 } MCUCR_type;
@@ -318,26 +318,25 @@ typedef union {
 // 0x57 - SPMCSR
 typedef union {
 	struct {
-		uint8_t spmen : 1;
-		uint8_t pgers : 1;
-		uint8_t pgwrt : 1;
+		uint8_t spmen  : 1;
+		uint8_t pgers  : 1;
+		uint8_t pgwrt  : 1;
 		uint8_t blbset : 1;
 		uint8_t rwwsre : 1;
-		uint8_t sigrd : 1;
-		uint8_t rwwsb : 1;
-		uint8_t spmie : 1;
+		uint8_t sigrd  : 1;
+		uint8_t rwwsb  : 1;
+		uint8_t spmie  : 1;
 	} par;
 	uint8_t var;
 } SPMCSR_type;
 // 0x58 - Reserved
 // 0x59 - Reserved
 // 0x5A - Reserved
-// 0x5B - RAMPZ
+// 0x5B - RAMPZ (FIXED: Only bit 0 is implemented on ATmega32U4)
 typedef union {
 	struct {
 		uint8_t rampz0 : 1;
-		uint8_t rampz1 : 1;
-		uint8_t        : 6;
+		uint8_t        : 7;
 	} par;
 	uint8_t var;
 } RAMPZ_type;
@@ -365,7 +364,7 @@ typedef union {
 		uint8_t wdp0 : 1;
 		uint8_t wdp1 : 1;
 		uint8_t wdp2 : 1;
-		uint8_t wde : 1;
+		uint8_t wde  : 1;
 		uint8_t wdce : 1;
 		uint8_t wdp3 : 1;
 		uint8_t wdie : 1;
@@ -376,8 +375,8 @@ typedef union {
 // 0x61 - CLKPR
 typedef union {
 	struct {
-		uint8_t clkps : 4;
-		uint8_t       : 3;
+		uint8_t clkps  : 4;
+		uint8_t        : 3;
 		uint8_t clkpce : 1;
 	} par;
 	uint8_t var;
@@ -387,14 +386,14 @@ typedef union {
 // 0x64 - PRR0
 typedef union {
 	struct {
-		uint8_t pradc : 1;
-		uint8_t       : 1;
-		uint8_t prspi : 1;
+		uint8_t pradc  : 1;
+		uint8_t        : 1;
+		uint8_t prspi  : 1;
 		uint8_t prtim1 : 1;
 		uint8_t        : 1;
 		uint8_t prtim0 : 1;
 		uint8_t        : 1;
-		uint8_t prtwi : 1;
+		uint8_t prtwi  : 1;
 	} par;
 	uint8_t var;
 } PRR0_type;
@@ -403,10 +402,10 @@ typedef union {
 	struct {
 		uint8_t prusart1 : 1;
 		uint8_t          : 2;
-		uint8_t prtim3 : 1;
-		uint8_t prtim4 : 1;
-		uint8_t        : 2;
-		uint8_t prusb : 1;
+		uint8_t prtim3   : 1;
+		uint8_t prtim4   : 1;
+		uint8_t          : 2;
+		uint8_t prusb    : 1;
 	} par;
 	uint8_t var;
 } PRR1_type;
@@ -437,12 +436,12 @@ typedef union {
 	} par;
 	uint8_t var;
 } EICRA_type;
-// 0x6A - EICRB
+// 0x6A - EICRB (FIXED: Added isc7 at bits 7:6 per Register Summary)
 typedef union {
 	struct {
 		uint8_t      : 4;
 		uint8_t isc6 : 2;
-		uint8_t      : 2;
+		uint8_t isc7 : 2;
 	} par;
 	uint8_t var;
 } EICRB_type;
@@ -465,7 +464,7 @@ typedef union {
 // 0x6E - TIMSK0 (Timer/Counter0 Interrupt Mask Register)
 typedef union {
 	struct {
-		uint8_t toie0 : 1;
+		uint8_t toie0  : 1;
 		uint8_t ocie0a : 1;
 		uint8_t ocie0b : 1;
 		uint8_t        : 5;
@@ -475,13 +474,13 @@ typedef union {
 // 0x6F - TIMSK1 (Timer/Counter1 Interrupt Mask Register)
 typedef union {
 	struct {
-		uint8_t toie1 : 1;
+		uint8_t toie1  : 1;
 		uint8_t ocie1a : 1;
 		uint8_t ocie1b : 1;
 		uint8_t ocie1c : 1;
 		uint8_t        : 1;
-		uint8_t icie1 : 1;
-		uint8_t       : 2;
+		uint8_t icie1  : 1;
+		uint8_t        : 2;
 	} par;
 	uint8_t var;
 } TIMSK1_type;
@@ -489,22 +488,22 @@ typedef union {
 // 0x71 - TIMSK3 (Timer/Counter3 Interrupt Mask Register)
 typedef union {
 	struct {
-		uint8_t toie3 : 1;
+		uint8_t toie3  : 1;
 		uint8_t ocie3a : 1;
 		uint8_t ocie3b : 1;
 		uint8_t ocie3c : 1;
 		uint8_t        : 1;
-		uint8_t icie3 : 1;
-		uint8_t       : 2;
+		uint8_t icie3  : 1;
+		uint8_t        : 2;
 	} par;
 	uint8_t var;
 } TIMSK3_type;
 // 0x72 - TIMSK4 (Timer/Counter4 Interrupt Mask Register)
 typedef union {
 	struct {
-		uint8_t       : 2;
-		uint8_t toie4 : 1;
-		uint8_t       : 2;
+		uint8_t        : 2;
+		uint8_t toie4  : 1;
+		uint8_t        : 2;
 		uint8_t ocie4b : 1;
 		uint8_t ocie4a : 1;
 		uint8_t ocie4d : 1;
@@ -522,22 +521,22 @@ typedef union {
 // 0x7A - ADCSRA (ADC Control and Status Register A)
 typedef union {
 	struct {
-		uint8_t adps : 3;
-		uint8_t adie : 1;
-		uint8_t adif : 1;
+		uint8_t adps  : 3;
+		uint8_t adie  : 1;
+		uint8_t adif  : 1;
 		uint8_t adate : 1;
-		uint8_t adsc : 1;
-		uint8_t aden : 1;
+		uint8_t adsc  : 1;
+		uint8_t aden  : 1;
 	} par;
 	uint8_t var;
 } ADCSRA_type;
 // 0x7B - ADCSRB (ADC Control and Status Register B)
 typedef union {
 	struct {
-		uint8_t adts : 4;
-		uint8_t      : 1;
-		uint8_t mux5 : 1;
-		uint8_t acme : 1;
+		uint8_t adts  : 4;
+		uint8_t       : 1;
+		uint8_t mux5  : 1;
+		uint8_t acme  : 1;
 		uint8_t adhsm : 1;
 	} par;
 	uint8_t var;
@@ -546,16 +545,16 @@ typedef union {
 typedef union {
 	struct {
 		uint8_t mux0_4 : 5;
-		uint8_t adlar : 1;
-		uint8_t refs : 2;
+		uint8_t adlar  : 1;
+		uint8_t refs   : 2;
 	} par;
 	uint8_t var;
 } ADMUX_type;
 // 0x7D - DIDR2 (Digital Input Disable Register 2)
 typedef union {
 	struct {
-		uint8_t adc8d : 1;
-		uint8_t adc9d : 1;
+		uint8_t adc8d  : 1;
+		uint8_t adc9d  : 1;
 		uint8_t adc10d : 1;
 		uint8_t adc11d : 1;
 		uint8_t adc12d : 1;
@@ -577,19 +576,20 @@ typedef union {
 	} par;
 	uint8_t var;
 } DIDR0_type;
-// 0x7F - DIDR1 (Digital Input Disable Register 1)
+// 0x7F - DIDR1 (Digital Input Disable Register 1) (FIXED: Added ain1d at bit 1)
 typedef union {
 	struct {
 		uint8_t ain0d : 1;
-		uint8_t       : 7;
+		uint8_t ain1d : 1;
+		uint8_t       : 6;
 	} par;
 	uint8_t var;
 } DIDR1_type;
 // 0x80 - TCCR1A (Timer/Counter1 Control Register A)
 typedef union {
 	struct {
-		uint8_t wgm10 : 1;
-		uint8_t wgm11 : 1;
+		uint8_t wgm10  : 1;
+		uint8_t wgm11  : 1;
 		uint8_t com1c0 : 1;
 		uint8_t com1c1 : 1;
 		uint8_t com1b0 : 1;
@@ -602,7 +602,7 @@ typedef union {
 // 0x81 - TCCR1B (Timer/Counter1 Control Register B)
 typedef union {
 	struct {
-		uint8_t cs1 : 3;
+		uint8_t cs1   : 3;
 		uint8_t wgm12 : 1;
 		uint8_t wgm13 : 1;
 		uint8_t       : 1;
@@ -642,8 +642,8 @@ typedef union {
 // 0x90 - TCCR3A (Timer/Counter3 Control Register A)
 typedef union {
 	struct {
-		uint8_t wgm30 : 1;
-		uint8_t wgm31 : 1;
+		uint8_t wgm30  : 1;
+		uint8_t wgm31  : 1;
 		uint8_t com3c0 : 1;
 		uint8_t com3c1 : 1;
 		uint8_t com3b0 : 1;
@@ -656,7 +656,7 @@ typedef union {
 // 0x91 - TCCR3B (Timer/Counter3 Control Register B)
 typedef union {
 	struct {
-		uint8_t cs3 : 3;
+		uint8_t cs3   : 3;
 		uint8_t wgm32 : 1;
 		uint8_t wgm33 : 1;
 		uint8_t       : 1;
@@ -665,18 +665,18 @@ typedef union {
 	} par;
 	uint8_t var;
 } TCCR3B_type;
-// 0x92 - TCCR3C (Timer/Counter3 Control Register C)
+// 0x92 - TCCR3C (Timer/Counter3 Control Register C) (FIXED: Moved foc3a to bit 7)
 typedef union {
 	struct {
-		uint8_t foc3a : 1;
 		uint8_t       : 7;
+		uint8_t foc3a : 1;
 	} par;
 	uint8_t var;
 } TCCR3C_type;
 // 0x93 - Reserved
 // 0x94 - TCNT3L (Timer/Counter3 Low byte) (U_byte)
 // 0x95 - TCNT3H (Timer/Counter3 High byte) (U_byte)
-// TCNT3H (Timer/Counter3) (U_word)
+// TCNT3 (Timer/Counter3) (U_word)
 // 0x96 - ICR3L (Input Capture Register 3 Low byte) (U_byte)
 // 0x97 - ICR3H (Input Capture Register 3 High byte) (U_byte)
 // ICR3 (Input Capture Register 3) (U_word)
@@ -741,10 +741,10 @@ typedef union {
 // 0xBC - TWCR (Two-Wire Serial Interface Control Register)
 typedef union {
 	struct {
-		uint8_t twie : 1;
-		uint8_t      : 1;
-		uint8_t twen : 1;
-		uint8_t twwc : 1;
+		uint8_t twie  : 1;
+		uint8_t       : 1;
+		uint8_t twen  : 1;
+		uint8_t twwc  : 1;
 		uint8_t twsto : 1;
 		uint8_t twsta : 1;
 		uint8_t twea  : 1;
@@ -760,33 +760,33 @@ typedef union {
 	} par;
 	uint8_t var;
 } TWAMR_type;
-// 0xBE - TCNT4L (Timer/Counter4) (U_byte)
-// 0xBF - TCNT4H (Timer/Counter4)
+// 0xBE - TCNT4 (Timer/Counter4 Low Byte) (U_byte)
+// 0xBF - TC4H (Timer/Counter4 High Byte) (FIXED: Renamed from TCNT4H per datasheet)
 typedef union {
 	struct {
 		uint8_t tc4h : 3;
-		uint8_t      : 5;	
+		uint8_t      : 5;
 	} par;
 	uint8_t var;
-} TCNT4H_type;
-// TCNT4 (Timer/Counter4)
+} TC4H_type;
+// TCNT4 (Timer/Counter4 10-bit composite)
 typedef union {
 	struct {
 		U_byte l;
-		TCNT4H_type h;
+		TC4H_type h;
 	} par;
-	uint16_t var;	
-} TCNT4_type; 
-// 0xC0 - TCCR4A (Timer/Counter4 Control Register A)
+	uint16_t var;
+} TCNT4_type;
+// 0xC0 - TCCR4A (Timer/Counter4 Control Register A) (FIXED: Renamed com4c0 -> com4a0)
 typedef union {
 	struct {
-		uint8_t pwm4b : 1;
-		uint8_t pwm4a : 1;
-		uint8_t foc4b : 1;
-		uint8_t foc4a : 1;
+		uint8_t pwm4b  : 1;
+		uint8_t pwm4a  : 1;
+		uint8_t foc4b  : 1;
+		uint8_t foc4a  : 1;
 		uint8_t com4b0 : 1;
 		uint8_t com4b1 : 1;
-		uint8_t com4c0 : 1;
+		uint8_t com4a0 : 1;
 		uint8_t com4a1 : 1;
 	} par;
 	uint8_t var;
@@ -794,20 +794,20 @@ typedef union {
 // 0xC1 - TCCR4B (Timer/Counter4 Control Register B)
 typedef union {
 	struct {
-		uint8_t cs4 : 4;
+		uint8_t cs4   : 4;
 		uint8_t dtps4 : 2;
-		uint8_t psr4 : 1;
+		uint8_t psr4  : 1;
 		uint8_t pwm4x : 1;
 	} par;
 	uint8_t var;
 } TCCR4B_type;
-// 0xC2 - TCCR4C (Timer/Counter4 Control Register C)
+// 0xC2 - TCCR4C (Timer/Counter4 Control Register C) (FIXED: Renamed com4d0s/1s -> com4d0/1)
 typedef union {
 	struct {
-		uint8_t pwm4d : 1;
-		uint8_t foc4d : 1;
-		uint8_t com4d0s : 1;
-		uint8_t com4d1s : 1;
+		uint8_t pwm4d   : 1;
+		uint8_t foc4d   : 1;
+		uint8_t com4d0  : 1;
+		uint8_t com4d1  : 1;
 		uint8_t com4b0s : 1;
 		uint8_t com4b1s : 1;
 		uint8_t com4a0s : 1;
@@ -818,8 +818,8 @@ typedef union {
 // 0xC3 - TCCR4D (Timer/Counter4 Control Register D)
 typedef union {
 	struct {
-		uint8_t wgm4 : 2;
-		uint8_t fpf4 : 1;
+		uint8_t wgm4  : 2;
+		uint8_t fpf4  : 1;
 		uint8_t fpac4 : 1;
 		uint8_t fpes4 : 1;
 		uint8_t fpnc4 : 1;
@@ -828,11 +828,11 @@ typedef union {
 	} par;
 	uint8_t var;
 } TCCR4D_type;
-// 0xC4 - TCCR4E (Timer/Counter4 Control Register #)
+// 0xC4 - TCCR4E (Timer/Counter4 Control Register E)
 typedef union {
 	struct {
-		uint8_t oc4oe : 6;
-		uint8_t enhc4 : 1;
+		uint8_t oc4oe  : 6;
+		uint8_t enhc4  : 1;
 		uint8_t tlock4 : 1;
 	} par;
 	uint8_t var;
@@ -840,10 +840,10 @@ typedef union {
 // 0xC5 - CLKSEL0
 typedef union {
 	struct {
-		uint8_t clks : 1;
-		uint8_t      : 1;
-		uint8_t exte : 1;
-		uint8_t rce : 1;
+		uint8_t clks  : 1;
+		uint8_t       : 1;
+		uint8_t exte  : 1;
+		uint8_t rce   : 1;
 		uint8_t exsut : 2;
 		uint8_t rcsut : 2;
 	} par;
@@ -861,52 +861,52 @@ typedef union {
 typedef union {
 	struct {
 		uint8_t exton : 1;
-		uint8_t rcon : 1;
-		uint8_t      : 6;
+		uint8_t rcon  : 1;
+		uint8_t       : 6;
 	} par;
 	uint8_t var;
 } CLKSTA_type;
 // 0xC8 - UCSR1A (USART Control and Status Register A)
 typedef union {
-    struct {
-        uint8_t mpcm1 : 1;
-        uint8_t u2x1  : 1;
-        uint8_t pe1   : 1;
-        uint8_t dor1  : 1;
-        uint8_t fe1   : 1;
-        uint8_t udre1 : 1;
-        uint8_t txc1 : 1;
-        uint8_t rxc1 : 1;
-    } par;
-    uint8_t var;
+	struct {
+		uint8_t mpcm1 : 1;
+		uint8_t u2x1  : 1;
+		uint8_t pe1   : 1;
+		uint8_t dor1  : 1;
+		uint8_t fe1   : 1;
+		uint8_t udre1 : 1;
+		uint8_t txc1  : 1;
+		uint8_t rxc1  : 1;
+	} par;
+	uint8_t var;
 } UCSR1A_type;
 // 0xC9 - UCSR1B (USART Control and Status Register B)
 typedef union {
-    struct {
-        uint8_t txb81 : 1;
-        uint8_t rxb81 : 1;
-        uint8_t ucsz12 : 1;
-        uint8_t txen1 : 1;
-        uint8_t rxen1 : 1;
-        uint8_t udrie1 : 1;
-        uint8_t txcie1 : 1;
-        uint8_t rxcie1 : 1;
-    } par;
-    uint8_t var;
+	struct {
+		uint8_t txb81  : 1;
+		uint8_t rxb81  : 1;
+		uint8_t ucsz12 : 1;
+		uint8_t txen1  : 1;
+		uint8_t rxen1  : 1;
+		uint8_t udrie1 : 1;
+		uint8_t txcie1 : 1;
+		uint8_t rxcie1 : 1;
+	} par;
+	uint8_t var;
 } UCSR1B_type;
 // 0xCA - UCSR1C (USART Control and Status Register C)
 typedef union {
-    struct {
-		uint8_t ucpol1 : 1;
-		uint8_t ucsz10 : 1;
-		uint8_t ucsz11 : 1;
-		uint8_t usbs1 : 1;
-		uint8_t upm10 : 1;
-		uint8_t upm11 : 1;
-        uint8_t umsel10 : 1;
-        uint8_t umsel11 : 1;
-    } par;
-    uint8_t var;
+	struct {
+		uint8_t ucpol1  : 1;
+		uint8_t ucsz10  : 1;
+		uint8_t ucsz11  : 1;
+		uint8_t usbs1   : 1;
+		uint8_t upm10   : 1;
+		uint8_t upm11   : 1;
+		uint8_t umsel10 : 1;
+		uint8_t umsel11 : 1;
+	} par;
+	uint8_t var;
 } UCSR1C_type;
 // 0xCB - UCSR1D (USART Control and Status Register D)
 typedef union {
@@ -922,9 +922,9 @@ typedef union {
 typedef union {
 	struct {
 		uint8_t brr1h : 4;
-		uint8_t       : 4;	
+		uint8_t       : 4;
 	} par;
-	uint8_t var;	
+	uint8_t var;
 } UBRR1H_type;
 // UBRR1 (USART Baud Rate Register)
 typedef union {
@@ -932,7 +932,7 @@ typedef union {
 		U_byte l;
 		UBRR1H_type h;
 	} par;
-	uint16_t var;	
+	uint16_t var;
 } UBRR1_type;
 // 0xCE - UDR1 (USART I/O Data Register) (U_byte)
 // 0xCF - OCR4A (Output Compare Register 4 A) (U_byte)
@@ -961,12 +961,12 @@ typedef union {
 // 0xD8 - USBCON
 typedef union {
 	struct {
-		uint8_t vbuste : 1;
-		uint8_t        : 3;
+		uint8_t vbuste  : 1;
+		uint8_t         : 3;
 		uint8_t otgpade : 1;
-		uint8_t frzclk : 1;
-		uint8_t        : 1;
-		uint8_t usbe : 1;
+		uint8_t frzclk  : 1;
+		uint8_t         : 1;
+		uint8_t usbe    : 1;
 	} par;
 	uint8_t var;
 } USBCON_type;
@@ -974,8 +974,8 @@ typedef union {
 typedef union {
 	struct {
 		uint8_t vbus : 1;
-		uint8_t id : 1;
-		uint8_t    : 6;
+		uint8_t id   : 1;
+		uint8_t      : 6;
 	} par;
 	uint8_t var;
 } USBSTA_type;
@@ -997,7 +997,7 @@ typedef union {
 	struct {
 		uint8_t detach : 1;
 		uint8_t rmwkup : 1;
-		uint8_t lsm : 1;
+		uint8_t lsm    : 1;
 		uint8_t rstcpu : 1;
 		uint8_t        : 4;
 	} par;
@@ -1006,35 +1006,35 @@ typedef union {
 // 0xE1 - UDINT
 typedef union {
 	struct {
-		uint8_t suspi : 1;
-		uint8_t msofi : 1;
-		uint8_t sofi : 1;
-		uint8_t eorsti : 1;
+		uint8_t suspi   : 1;
+		uint8_t msofi   : 1;
+		uint8_t sofi    : 1;
+		uint8_t eorsti  : 1;
 		uint8_t wakeupi : 1;
-		uint8_t eorsmi : 1;
-		uint8_t uprsmi : 1;
-		uint8_t        : 1;
+		uint8_t eorsmi  : 1;
+		uint8_t uprsmi  : 1;
+		uint8_t         : 1;
 	} par;
 	uint8_t var;
 } UDINT_type;
 // 0xE2 - UDIEN
 typedef union {
 	struct {
-		uint8_t suspe : 1;
-		uint8_t msofe : 1;
-		uint8_t sofe : 1;
-		uint8_t eorste : 1;
+		uint8_t suspe   : 1;
+		uint8_t msofe   : 1;
+		uint8_t sofe    : 1;
+		uint8_t eorste  : 1;
 		uint8_t wakeupe : 1;
-		uint8_t eorsme : 1;
-		uint8_t uprsme : 1;
-		uint8_t        : 1;
+		uint8_t eorsme  : 1;
+		uint8_t uprsme  : 1;
+		uint8_t         : 1;
 	} par;
 	uint8_t var;
 } UDIEN_type;
 // 0xE3 - UDADDR
 typedef union {
 	struct {
-		uint8_t uadd : 7;
+		uint8_t uadd  : 7;
 		uint8_t adden : 1;
 	} par;
 	uint8_t var;
@@ -1054,7 +1054,7 @@ typedef union {
 		U_byte l;
 		UDFNUMH_type h;
 	} par;
-	uint16_t var;	
+	uint16_t var;
 } UDFNUM_type;
 // 0xE6 - UDMFN
 typedef union {
@@ -1069,14 +1069,14 @@ typedef union {
 // 0xE8 - UEINTX
 typedef union {
 	struct {
-		uint8_t txini : 1;
+		uint8_t txini    : 1;
 		uint8_t stalledi : 1;
-		uint8_t rxouti : 1;
-		uint8_t rxstpi : 1;
-		uint8_t nakouti : 1;
-		uint8_t rwal : 1;
-		uint8_t nakini : 1;
-		uint8_t fifocon : 1;
+		uint8_t rxouti   : 1;
+		uint8_t rxstpi   : 1;
+		uint8_t nakouti  : 1;
+		uint8_t rwal     : 1;
+		uint8_t nakini   : 1;
+		uint8_t fifocon  : 1;
 	} par;
 	uint8_t var;
 } UEINTX_type;
@@ -1099,20 +1099,20 @@ typedef union {
 // 0xEB - UECONX
 typedef union {
 	struct {
-		uint8_t epen : 1;
-		uint8_t      : 2;
-		uint8_t rstdt : 1;
+		uint8_t epen     : 1;
+		uint8_t          : 2;
+		uint8_t rstdt    : 1;
 		uint8_t stallrqc : 1;
-		uint8_t stallrq : 1;
-		uint8_t         : 2;
+		uint8_t stallrq  : 1;
+		uint8_t          : 2;
 	} par;
 	uint8_t var;
 } UECONX_type;
 // 0xEC - UECFG0X
 typedef union {
 	struct {
-		uint8_t epdir : 1;
-		uint8_t       : 5;
+		uint8_t epdir  : 1;
+		uint8_t        : 5;
 		uint8_t eptype : 2;
 	} par;
 	uint8_t var;
@@ -1120,9 +1120,9 @@ typedef union {
 // 0xED - UECFG1X
 typedef union {
 	struct {
-		uint8_t       : 1;
-		uint8_t alloc : 1;
-		uint8_t epbk : 2;
+		uint8_t        : 1;
+		uint8_t alloc  : 1;
+		uint8_t epbk   : 2;
 		uint8_t epsize : 4;
 	} par;
 	uint8_t var;
@@ -1131,19 +1131,19 @@ typedef union {
 typedef union {
 	struct {
 		uint8_t nbusybk : 2;
-		uint8_t dtseq : 2;
-		uint8_t       : 1;
+		uint8_t dtseq   : 2;
+		uint8_t         : 1;
 		uint8_t underfi : 1;
-		uint8_t overfi : 1;
-		uint8_t cfgok : 1;
+		uint8_t overfi  : 1;
+		uint8_t cfgok   : 1;
 	} par;
 	uint8_t var;
 } UESTA0X_type;
 // 0xEF - UESTA1X
 typedef union {
 	struct {
-		uint8_t currbk : 2;
-		uint8_t ctrldir : 1;
+		uint8_t currbk   : 2;
+		uint8_t ctrldir  : 1;
 		uint8_t reserved : 5;
 	} par;
 	uint8_t var;
@@ -1151,14 +1151,14 @@ typedef union {
 // 0xF0 - UEIENX
 typedef union {
 	struct {
-		uint8_t txine : 1;
+		uint8_t txine    : 1;
 		uint8_t stallede : 1;
-		uint8_t rxoute : 1;
-		uint8_t rxstpe : 1;
-		uint8_t nakoute : 1;
-		uint8_t         : 1;
-		uint8_t nakine : 1;
-		uint8_t flerre : 1;
+		uint8_t rxoute   : 1;
+		uint8_t rxstpe   : 1;
+		uint8_t nakoute  : 1;
+		uint8_t          : 1;
+		uint8_t nakine   : 1;
+		uint8_t flerre   : 1;
 	} par;
 	uint8_t var;
 } UEIENX_type;
@@ -1178,7 +1178,7 @@ typedef union {
 		U_byte l;
 		UEBCHX_type h;
 	} par;
-	uint16_t var;	
+	uint16_t var;
 } UEBC_X_type;
 // 0xF4 - UEINT
 typedef union {
@@ -1199,7 +1199,6 @@ typedef union {
 // 0xFD - Reserved
 // 0xFE - Reserved
 // 0xFF - Reserved
-
 #endif
 /*** EOF ***/
 

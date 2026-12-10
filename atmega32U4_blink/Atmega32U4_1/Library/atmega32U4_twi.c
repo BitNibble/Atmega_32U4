@@ -1,14 +1,12 @@
 /***************************************************************************************************
-	TWI API
+TWI API
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32u4 by ETT ET-BASE
 Date:     03122023
 ***************************************************************************************************/
 /*** File Library ***/
-#include "atmega32U4.h"
 #include "atmega32U4_twi.h"
-#include <util/delay.h>
 
 /*** File Define and Macro ***/
 #define TWI_T_START 0X08
@@ -46,18 +44,15 @@ Date:     03122023
 #define TWI_BUS_ERROR 0X00
 // Masks
 #if defined(__AVR_ATmega16U4__) || defined(__AVR_ATmega32U4__)
-	#define TWI_MEGA_32U4
-	#define TWI_IO_MASK 0x30
-	#define TWI_STATUS_MASK 0xF8
-	#define TWI_PRESCALER_MASK 0x03
-	#define TWI_ADDRESS_REGISTER_MASK 0xFE
+#define TWI_MEGA_32U4
+#define TWI_IO_MASK 0x03 // PD0 (SCL) and PD1 (SDA)
+#define TWI_STATUS_MASK 0xF8
+#define TWI_PRESCALER_MASK 0x03
+#define TWI_ADDRESS_REGISTER_MASK 0xFE
 #else
-	#error "Not Atmega 32u4"
+#error "Not Atmega 32u4"
 #endif
-#define Nticks 1023 //anti polling freeze.
-
-/*** File Variable ***/
-//ATMEGA32U4 atmega32u4;
+#define Nticks 1023 // anti polling freeze
 
 /*** File Header ***/
 void TWI_init(uint8_t device_id, uint8_t prescaler);
@@ -68,179 +63,179 @@ uint8_t TWI_master_read(uint8_t ack_nack);
 void TWI_stop(void);
 // auxiliary
 uint8_t TWI_status(void);
-void TWI_wait_twint( uint16_t nticks );
+void TWI_wait_twint(uint16_t nticks);
 
 /*** Procedure and Function ***/
-TWI TWIenable(uint8_t atmega_ID,  uint8_t prescaler)
+TWI TWIenable(uint8_t atmega_ID, uint8_t prescaler)
 {
-	//local var
-	uint8_t tSREG;
 	TWI ic;
 
-	//inic local var
-	tSREG = dev()->cpu->sreg.var;
-	dev()->cpu->sreg.var &= ~(1<<GLOBAL_INTERRUPT_ENABLE);
-	// Vtable
-	ic.start = TWI_start;
-	ic.connect = TWI_connect;
-	ic.stop = TWI_stop;
-	ic.master_write = TWI_master_write;
-	ic.master_read = TWI_master_read;
-	ic.status = TWI_status;
-	
-	TWI_init(atmega_ID, prescaler);
-	dev()->cpu->sreg.var = tSREG;
-	
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		// Vtable
+		ic.start        = TWI_start;
+		ic.connect      = TWI_connect;
+		ic.stop         = TWI_stop;
+		ic.master_write = TWI_master_write;
+		ic.master_read  = TWI_master_read;
+		ic.status       = TWI_status;
+
+		TWI_init(atmega_ID, prescaler);
+	}
+
 	return ic;
 }
-// void TWI_Init(uint8_t device_id, uint8_t prescaler)
+
 void TWI_init(uint8_t device_id, uint8_t prescaler)
 {
 	uint8_t cmd = 0x00;
+
+	// Power up TWI peripheral (PRTWI = bit 7 of PRR0)
+	dev()->cpu->prr0.var &= ~(1 << PRTWI);
+
 	if(device_id > 0 && device_id < 128)
-		cmd = (device_id << 1) | (1 << TWGCE);
+	cmd = (device_id << 1) | (1 << TWGCE);
 	else
-		cmd = (1 << TWGCE); // no address, but accept general call
+	cmd = (1 << TWGCE); // no address, but accept general call
 	dev()->twi->twar.var = cmd;
-	dev()->portd->ddr.var |= TWI_IO_MASK;
+
+	// Configure PD0 (SCL) and PD1 (SDA) as open-drain inputs with internal pull-ups
+	dev()->portd->ddr.var  &= ~TWI_IO_MASK;
 	dev()->portd->port.var |= TWI_IO_MASK;
+
+	dev()->twi->twsr.var &= ~TWI_PRESCALER_MASK;
 	switch(prescaler){
 		case 1:
-			dev()->twi->twsr.var &= ~TWI_PRESCALER_MASK;
 		break;
 		case 4:
-			dev()->twi->twsr.var |= (1 << TWPS0);
+		dev()->twi->twsr.var |= (1 << TWPS0);
 		break;
 		case 16:
-			dev()->twi->twsr.var |= (2 << TWPS0);
+		dev()->twi->twsr.var |= (2 << TWPS0);
 		break;
 		case 64:
-			dev()->twi->twsr.var |= (3 << TWPS0);
+		dev()->twi->twsr.var |= (3 << TWPS0);
 		break;
 		default:
-			prescaler = 1;
-			dev()->twi->twsr.var &= ~TWI_PRESCALER_MASK;
+		prescaler = 1;
 		break;
 	}
 	dev()->twi->twbr.var = ((F_CPU / TWI_SCL_CLOCK) - 16) / (2 * prescaler);
-	// Standard Config begin
-	//dev()->twi->twsr = 0x00; //set presca1er bits to zero
-	//dev()->twi->twbr = 0x46; //SCL frequency is 50K for 16Mhz
-	//dev()->twi->twcr = 0x04; //enab1e TWI module
-	// Standard Config end
+	dev()->twi->twcr.var = (1 << TWEN);
 }
-// void TWI_Start(void)
-void TWI_start(void) // $08
+
+void TWI_start(void) // $08 or $10
 {
 	uint8_t cmd = (1 << TWINT) | (1 << TWSTA) | (1 << TWEN);
 	dev()->twi->twcr.var = cmd;
-	
-	TWI_wait_twint( Nticks );
-	
-	switch( TWI_status( ) ){
+
+	TWI_wait_twint(Nticks);
+
+	switch(TWI_status()){
 		case TWI_T_START:
-			// Do nothing
+		case TWI_T_REPEATSTART:
+		// Do nothing
 		break;
 		default:
-			TWI_stop( ); // error
+		TWI_stop(); // error
 		break;
 	}
 }
-// void TWI_Connect(uint8_t address, uint8_t rw)
-void TWI_connect( uint8_t address, uint8_t rw )
+
+void TWI_connect(uint8_t address, uint8_t rw)
 {
 	uint8_t cmd = 0;
-	if( rw )
-		cmd = (address << 1) | (1 << 0);
+	if(rw)
+	cmd = (address << 1) | (1 << 0);
 	else
-		cmd = (address << 1) | (0 << 0);
+	cmd = (address << 1) | (0 << 0);
 	dev()->twi->twdr.var = cmd;
-	
+
 	cmd = (1 << TWINT) | (1 << TWEN);
 	dev()->twi->twcr.var = cmd;
-	
-	TWI_wait_twint( Nticks );
-	
-	switch( TWI_status( ) ){
+
+	TWI_wait_twint(Nticks);
+
+	switch(TWI_status()){
 		case TWI_M_SLAW_R_ACK:
-			// Do nothing
-		break;
 		case TWI_M_SLAR_R_ACK:
-			// Do nothing
+		// Do nothing
 		break;
 		default:
-			TWI_stop( ); // error
+		TWI_stop(); // error
 		break;
 	}
 }
-// void TWI_Write(uint8_t var_twiData_u8)
-void TWI_master_write( uint8_t var_twiData_u8 )
+
+void TWI_master_write(uint8_t var_twiData_u8)
 {
 	uint8_t cmd = var_twiData_u8;
 	dev()->twi->twdr.var = cmd;
-	
+
 	cmd = (1 << TWINT) | (1 << TWEN);
 	dev()->twi->twcr.var = cmd;
-	
-	TWI_wait_twint( Nticks );
-	
-	switch( TWI_status( ) ){
+
+	TWI_wait_twint(Nticks);
+
+	switch(TWI_status()){
 		case TWI_M_DATABYTE_R_ACK:
-			// Do nothing
+		// Do nothing
 		break;
 		default:
-			TWI_stop( ); // error
+		TWI_stop(); // error
 		break;
 	}
 }
-// uint8_t TWI_Read(uint8_t ack_nack)
-uint8_t TWI_master_read( uint8_t ack_nack )
+
+uint8_t TWI_master_read(uint8_t ack_nack)
 {
 	uint8_t cmd = 0x00;
-	if( ack_nack )
-		cmd |= ( 1 << TWEA );
-	cmd |= ( 1 << TWINT ) | ( 1 << TWEN );
+	if(ack_nack)
+	cmd |= (1 << TWEA);
+	cmd |= (1 << TWINT) | (1 << TWEN);
 	dev()->twi->twcr.var = cmd;
-	
-	TWI_wait_twint( Nticks );
-	
-	switch( TWI_status( ) ){
+
+	TWI_wait_twint(Nticks);
+
+	switch(TWI_status()){
 		case TWI_ARBLSLARNACK:
-			TWI_stop( );
+		TWI_stop();
 		break;
 		default:
 		break;
 	}
-	
+
 	cmd = dev()->twi->twdr.var;
 	return cmd;
 }
-// void TWI_stop(void)
+
 void TWI_stop(void)
 {
+	uint16_t i;
 	uint8_t cmd = (1 << TWINT) | (1 << TWEN) | (1 << TWSTO);
 	dev()->twi->twcr.var = cmd;
-	
-	_delay_us(100); //wait for a short time
+
+	for(i = 0; (dev()->twi->twcr.var & (1 << TWSTO)); i++){
+		if(i > Nticks)
+		break;
+	}
 }
+
 // auxiliary
-uint8_t TWI_status( void )
+uint8_t TWI_status(void)
 {
 	uint8_t cmd = dev()->twi->twsr.var & TWI_STATUS_MASK;
 	return cmd;
 }
 
-void TWI_wait_twint( uint16_t nticks ) // hardware triggered
+void TWI_wait_twint(uint16_t nticks) // hardware triggered
 {
-	unsigned int i;
-	for(i = 0; !( dev()->twi->twcr.var & (1 << TWINT)); i++ ){ // wait for acknowledgment confirmation bit.
-		if( i > nticks ) // timeout
-			break;
+	uint16_t i;
+	for(i = 0; !(dev()->twi->twcr.var & (1 << TWINT)); i++){ // wait for acknowledgment confirmation bit
+		if(i > nticks) // timeout
+		break;
 	}
 }
 
-/*** File Interrupt ***/
-// ISR(TWI_vect){}
-	
 /***EOF***/
 
