@@ -46,6 +46,7 @@ typedef struct {
     SPI_Callback callback;
 
     /*** V-Table ***/
+    void (*enable)(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt);
     void (*mode)(uint8_t mode);
     void (*data_order)(uint8_t order);
     void (*prescaler)(uint8_t div);
@@ -59,7 +60,6 @@ typedef struct {
     void (*disable)(void);
 } SPI_Handler;
 
-void spi_enable(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt);
 SPI_Handler* spi(void);
 
 #endif

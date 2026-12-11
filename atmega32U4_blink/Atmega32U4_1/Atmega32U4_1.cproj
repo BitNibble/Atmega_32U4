@@ -176,6 +176,12 @@
     <Compile Include="Library\74hc595.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Library\atmega32U4_adc.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32U4_adc.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Library\atmega32U4_timer0.c">
       <SubType>compile</SubType>
     </Compile>

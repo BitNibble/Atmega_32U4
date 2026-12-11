@@ -4,6 +4,8 @@
 
 Library\74hc595.c
 
+Library\atmega32U4_adc.c
+
 Library\atmega32U4_timer0.c
 
 Library\atmega32U4_timer1.c

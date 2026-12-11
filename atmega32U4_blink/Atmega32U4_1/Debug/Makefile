@@ -39,6 +39,7 @@ SUBDIRS :=  \
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS +=  \
 ../Library/74hc595.c \
+../Library/atmega32U4_adc.c \
 ../Library/atmega32U4_timer0.c \
 ../Library/atmega32U4_timer1.c \
 ../Library/atmega32U4_timer3.c \
@@ -69,6 +70,7 @@ ASM_SRCS +=
 
 OBJS +=  \
 Library/74hc595.o \
+Library/atmega32U4_adc.o \
 Library/atmega32U4_timer0.o \
 Library/atmega32U4_timer1.o \
 Library/atmega32U4_timer3.o \
@@ -92,6 +94,7 @@ main.o
 
 OBJS_AS_ARGS +=  \
 Library/74hc595.o \
+Library/atmega32U4_adc.o \
 Library/atmega32U4_timer0.o \
 Library/atmega32U4_timer1.o \
 Library/atmega32U4_timer3.o \
@@ -115,6 +118,7 @@ main.o
 
 C_DEPS +=  \
 Library/74hc595.d \
+Library/atmega32U4_adc.d \
 Library/atmega32U4_timer0.d \
 Library/atmega32U4_timer1.d \
 Library/atmega32U4_timer3.d \
@@ -138,6 +142,7 @@ main.d
 
 C_DEPS_AS_ARGS +=  \
 Library/74hc595.d \
+Library/atmega32U4_adc.d \
 Library/atmega32U4_timer0.d \
 Library/atmega32U4_timer1.d \
 Library/atmega32U4_timer3.d \
@@ -174,6 +179,13 @@ LINKER_SCRIPT_DEP+=
 
 # AVR32/GNU C Compiler
 Library/74hc595.o: ../Library/74hc595.c
+	@echo Building file: $<
+	@echo Invoking: XC8 C Compiler : 2.36
+	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Library/atmega32U4_adc.o: ../Library/atmega32U4_adc.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

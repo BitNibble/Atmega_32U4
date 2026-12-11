@@ -1,43 +1,53 @@
-/***************************************************************************************************
-TWI API
+/**********************************************************************
+    ATMEGA32U4_TWI
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
-Hardware: Atmega32u4 by ETT ET-BASE
-Date:     03122023
-**************************************************************************************************/
+Hardware: Atmega32U4
+Date:     10/12/2026
+**********************************************************************/
 #ifndef _ATMEGA32U4_TWI_H_
 #define _ATMEGA32U4_TWI_H_
 
-/*** Global Library ***/
+/*** Library ***/
 #include "mega32u4.h"
 
-/*** Global Constant & Macro ***/
+/*** Constant and Macro ***/
+#if !defined(__AVR_ATmega16U4__) && !defined(__AVR_ATmega32U4__)
+	#error "Not ATmega32U4"
+#endif
+
 #ifndef TWI_SCL_CLOCK
-#define TWI_SCL_CLOCK 100000UL
+	#define TWI_SCL_CLOCK 100000UL
 #endif
-#ifndef GLOBAL_INTERRUPT_ENABLE
-#define GLOBAL_INTERRUPT_ENABLE 7
-#endif
-#define TWI_NACK 0
-#define TWI_ACK 1
+
+#define TWI_NACK  0
+#define TWI_ACK   1
 #define TWI_WRITE 0
-#define TWI_READ 1
+#define TWI_READ  1
 
-/*** Global Variable ***/
-struct two_wire{
-	void (*start)(void);
-	void (*connect)(uint8_t address, uint8_t rw);
-	void (*master_write)(uint8_t var_twiData_u8);
-	uint8_t (*master_read)(uint8_t ack_nack);
-	void (*stop)(void);
-	uint8_t (*status)(void);
-};
-typedef struct two_wire TWI;
+/*** Callback ***/
+typedef struct {
+    void (*twi_vect)(uint8_t status);
+} TWI_Callback;
 
-/*** Global Header ***/
-TWI TWIenable(uint8_t atmega_ID, uint8_t prescaler);
+/*** Handler ***/
+typedef struct {
+    TWI_Callback callback;
+
+    /*** V-Table ***/
+    void (*enable)(uint8_t device_id, uint8_t prescaler);
+    void (*start)(void);
+    void (*connect)(uint8_t address, uint8_t rw);
+    void (*master_write)(uint8_t data);
+    uint8_t (*master_read)(uint8_t ack_nack);
+    void (*stop)(void);
+    uint8_t (*status)(void);
+    void (*interrupt)(uint8_t enable);
+    void (*disable)(void);
+} TWI_Handler;
+
+TWI_Handler* twi(void);
 
 #endif
-
-/***EOF***/
+/*** EOF ***/
 

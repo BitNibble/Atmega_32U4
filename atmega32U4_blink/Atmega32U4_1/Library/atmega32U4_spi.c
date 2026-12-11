@@ -12,6 +12,7 @@ Date:     10/12/2026
 #define SPI_TIMEOUT_TICKS 10000U
 
 /*** Procedure and Function declaration ***/
+void SPI_enable(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt);
 void SPI_mode(uint8_t mode);
 void SPI_data_order(uint8_t order);
 void SPI_prescaler(uint8_t div);
@@ -31,6 +32,7 @@ static SPI_Handler atmega32u4_spi_setup = {
         .stc_vect = NULL
     },
     // V-table
+    .enable          = SPI_enable,
     .mode            = SPI_mode,
     .data_order      = SPI_data_order,
     .prescaler       = SPI_prescaler,
@@ -44,8 +46,10 @@ static SPI_Handler atmega32u4_spi_setup = {
     .disable         = SPI_disable
 };
 
-/*** Handler ***/
-void spi_enable(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt)
+SPI_Handler* spi(void){ return &atmega32u4_spi_setup; }
+
+/*** Procedure and Function definition ***/
+void SPI_enable(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt)
 {
     // Power up SPI (PRSPI = bit 2 of PRR0)
     dev()->cpu->prr0.var &= ~(1 << PRSPI);
@@ -56,7 +60,6 @@ void spi_enable(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt
 
     if(role == SPI_MASTER){
         // PB0 (SS), PB1 (SCK), PB2 (MOSI) as outputs; PB3 (MISO) as input
-        // Note: PB0 (SS) MUST be output (or pulled high) so hardware stays in Master mode
         dev()->portb->ddr.var  |= ((1 << SPI_SS_PIN) | (1 << SPI_SCK_PIN) | (1 << SPI_MOSI_PIN));
         dev()->portb->ddr.var  &= ~(1 << SPI_MISO_PIN);
         dev()->portb->port.var |= (1 << SPI_SS_PIN); // Deselect SS (active low)
@@ -64,8 +67,9 @@ void spi_enable(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt
         dev()->spi->spcr.var |= (1 << MSTR);
     } else {
         // Slave mode: PB0 (SS), PB1 (SCK), PB2 (MOSI) as inputs; PB3 (MISO) as output
-        dev()->portb->ddr.var &= ~((1 << SPI_SS_PIN) | (1 << SPI_SCK_PIN) | (1 << SPI_MOSI_PIN));
-        dev()->portb->ddr.var |= (1 << SPI_MISO_PIN);
+        dev()->portb->ddr.var  &= ~((1 << SPI_SS_PIN) | (1 << SPI_SCK_PIN) | (1 << SPI_MOSI_PIN));
+        dev()->portb->ddr.var  |= (1 << SPI_MISO_PIN);
+        dev()->portb->port.var |= (1 << SPI_SS_PIN); // Pull-up on SS to avoid floating select
 
         dev()->spi->spcr.var &= ~(1 << MSTR);
     }
@@ -84,9 +88,6 @@ void spi_enable(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt
     SPI_interrupt(interrupt);
 }
 
-SPI_Handler* spi(void){ return &atmega32u4_spi_setup; }
-
-/*** Procedure and Function definition ***/
 void SPI_mode(uint8_t mode)
 {
     dev()->spi->spcr.var &= ~((1 << CPOL) | (1 << CPHA));
