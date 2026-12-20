@@ -63,10 +63,6 @@ static void TWI_wait_twint(uint16_t nticks);
 
 /*** Internal State ***/
 static TWI_Handler atmega32u4_twi_setup = {
-    // Callback
-    .callback = {
-        .twi_vect = NULL
-    },
     // V-table
     .enable       = TWI_enable,
     .start        = TWI_start,
@@ -117,7 +113,7 @@ void TWI_enable(uint8_t device_id, uint8_t prescaler)
             prescaler = 1;
             break;
     }
-
+	
     uint32_t ratio = F_CPU / TWI_SCL_CLOCK;
     uint32_t twbr_val = (ratio > 16UL) ? ((ratio - 16UL) / (2UL * prescaler)) : 10UL;
     if(twbr_val < 10UL)  twbr_val = 10UL;
@@ -227,14 +223,6 @@ static void TWI_wait_twint(uint16_t nticks)
         if(i > nticks){
             break;
         }
-    }
-}
-
-/*** Interrupts ***/
-ISR(TWI_vect)
-{
-    if(atmega32u4_twi_setup.callback.twi_vect){
-        atmega32u4_twi_setup.callback.twi_vect(TWI_status());
     }
 }
 

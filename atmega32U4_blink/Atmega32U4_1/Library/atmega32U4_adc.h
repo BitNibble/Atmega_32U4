@@ -16,15 +16,8 @@ Date:     10/12/2026
 #error "Not ATmega32U4"
 #endif
 
-/*** Callback ***/
-typedef struct {
-	void (*conv_vect)(void);
-} ADC_Callback;
-
 /*** Handler ***/
 typedef struct {
-	ADC_Callback callback;
-
 	/*** V-Table ***/
 	void (*init)(uint8_t ref, uint8_t div);
 	void (*reference)(uint8_t ref);

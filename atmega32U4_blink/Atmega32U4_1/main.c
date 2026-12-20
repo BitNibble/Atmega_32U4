@@ -5,7 +5,6 @@ License:  GNU General Public License
 Hardware: ATmega32U4
 Date:     03122023
 *************************************************************************/
-#include "mega32u4.h"
 #include "atmega32U4_timer1.h"
 #include "atmega32U4_adc.h"
 
@@ -34,7 +33,7 @@ int main(void)
 
 	// 4. Timer 1 Setup: CTC Mode (4), OCIE1A Interrupt (2), Prescaler 1024
 	tc1_enable(15, 2);
-	tc1()->callback.compa_vect = toggle;
+	irq()->timer->timer1->compa = toggle;
 	tc1()->compareA(7812);
 	tc1()->start(1024);
 

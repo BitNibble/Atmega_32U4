@@ -25,15 +25,8 @@ Date:     10/12/2026
 #define TWI_WRITE 0
 #define TWI_READ  1
 
-/*** Callback ***/
-typedef struct {
-    void (*twi_vect)(uint8_t status);
-} TWI_Callback;
-
 /*** Handler ***/
 typedef struct {
-    TWI_Callback callback;
-
     /*** V-Table ***/
     void (*enable)(uint8_t device_id, uint8_t prescaler);
     void (*start)(void);

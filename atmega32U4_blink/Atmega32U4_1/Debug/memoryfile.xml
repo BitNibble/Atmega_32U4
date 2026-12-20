@@ -4,14 +4,14 @@
     <memory name="program">              
       <units>bytes</units>                 
       <length>32768</length>                 
-      <used>14242</used>                     
-      <free>18526</free>                     
+      <used>8306</used>                     
+      <free>24462</free>                     
     </memory>                              
     <memory name="data">                 
       <units>bytes</units>                 
       <length>2560</length>                 
-      <used>326</used>                     
-      <free>2234</free>                     
+      <used>209</used>                     
+      <free>2351</free>                     
     </memory>                              
   </executable>                            
 </project>                                 

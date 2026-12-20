@@ -27,12 +27,6 @@ Date:     10/12/2026
 #define ODD  1
 #define EVEN 2
 
-/*** Callback ***/
-typedef struct {
-    void (*rx_vect)(UARTvar rx_data);
-    void (*tx_vect)(void);
-} UART_Callback;
-
 /*** Parameters ***/
 typedef struct {
     uint32_t baudrate;
@@ -45,7 +39,6 @@ typedef struct {
 
 /*** Handler ***/
 typedef struct {
-    UART_Callback callback;
     UART_Parameter par;
 
     /*** V-Table ***/

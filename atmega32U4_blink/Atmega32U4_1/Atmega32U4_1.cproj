@@ -182,6 +182,12 @@
     <Compile Include="Library\atmega32U4_adc.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Library\atmega32u4_irq.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32u4_irq.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Library\atmega32U4_timer0.c">
       <SubType>compile</SubType>
     </Compile>

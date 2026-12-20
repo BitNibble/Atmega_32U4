@@ -32,14 +32,10 @@ void UART_write(UARTvar data);
 void UART_putch(UARTvar c);
 void UART_puts(const UARTvar* s);
 void UART_disable(void);
+void USART1_RX_ISR(void);
 
 /*** Internal State ***/
 static UART_Handler atmega32u4_uart_setup = {
-    // Callback
-    .callback = {
-        .rx_vect = NULL,
-        .tx_vect = NULL
-    },
     // Parameters
     .par = {
         .baudrate   = 9600UL,
@@ -156,6 +152,8 @@ void UART_enable(uint32_t baudrate, uint8_t FDbits, uint8_t Stopbits, uint8_t Pa
                 break;
         }
 
+		irq()->uart->usart1->rxc = USART1_RX_ISR;
+		
         // Enable USART1 receiver, transmitter, and RX complete interrupt
         dev()->usart1->ucsr1b.var |= (1 << RXCIE1) | (1 << RXEN1) | (1 << TXEN1);
     }
@@ -214,24 +212,13 @@ void UART_disable(void)
 }
 
 /*** Interrupts ***/
-ISR(USART1_RX_vect)
+void USART1_RX_ISR(void)
 {
     uint8_t usr = dev()->usart1->ucsr1a.var;
     atmega32u4_uart_setup.par.last_error = (usr & ((1 << FE1) | (1 << DOR1)));
 
     UART_Rx = dev()->usart1->udr1.var;
     rxbuff.push(&rxbuff.par, UART_Rx);
-
-    if(atmega32u4_uart_setup.callback.rx_vect){
-        atmega32u4_uart_setup.callback.rx_vect(UART_Rx);
-    }
-}
-
-ISR(USART1_TX_vect)
-{
-    if(atmega32u4_uart_setup.callback.tx_vect){
-        atmega32u4_uart_setup.callback.tx_vect();
-    }
 }
 
 /*** EOF ***/

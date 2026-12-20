@@ -27,14 +27,6 @@ uint8_t TIMER_COUNTER4_stop(void);
 
 /*** Internal State ***/
 static TC4_Handler atmega32u4_tc4_setup = {
-	// Callback
-	.callback = {
-		.compa_vect = NULL,
-		.compb_vect = NULL,
-		.compd_vect = NULL,
-		.fpf_vect   = NULL,
-		.ovf_vect   = NULL
-	},
 	// V-table
 	.wavegenmode       = TIMER_COUNTER4_wavegenmode,
 	.clear_wavegenmode = TIMER_COUNTER4_clear_wavegenmode,
@@ -244,11 +236,5 @@ uint8_t TIMER_COUNTER4_stop(void)
 	return timer4_state;
 }
 
-/*** Interrupts ***/
-ISR(TIMER4_COMPA_vect){ if(atmega32u4_tc4_setup.callback.compa_vect){ atmega32u4_tc4_setup.callback.compa_vect(); } }
-ISR(TIMER4_COMPB_vect){ if(atmega32u4_tc4_setup.callback.compb_vect){ atmega32u4_tc4_setup.callback.compb_vect(); } }
-ISR(TIMER4_COMPD_vect){ if(atmega32u4_tc4_setup.callback.compd_vect){ atmega32u4_tc4_setup.callback.compd_vect(); } }
-ISR(TIMER4_FPF_vect){   if(atmega32u4_tc4_setup.callback.fpf_vect){   atmega32u4_tc4_setup.callback.fpf_vect(); } }
-ISR(TIMER4_OVF_vect){   if(atmega32u4_tc4_setup.callback.ovf_vect){   atmega32u4_tc4_setup.callback.ovf_vect(); } }
 /*** EOF ***/
 

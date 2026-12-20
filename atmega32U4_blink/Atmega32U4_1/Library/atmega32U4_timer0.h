@@ -16,17 +16,8 @@ Date:     27/10/2025
 #error "Not ATmega32U4"
 #endif
 
-/*** Callback ***/
-typedef struct {
-	void (*compa_vect)(void);
-	void (*compb_vect)(void);
-	void (*ovf_vect)(void);
-} TC0_Callback;
-
 /*** Handler ***/
 typedef struct {
-	TC0_Callback callback;
-
 	/*** V-Table ***/
 	void (*wavegenmode)(uint8_t wavegenmode);
 	void (*clear_wavegenmode)(void);

@@ -26,14 +26,6 @@ uint8_t TIMER_COUNTER1_stop(void);
 
 /*** Internal State ***/
 static TC1_Handler atmega32u4_tc1_setup = {
-	// Callback
-	.callback = {
-		.capt_vect  = NULL,
-		.compa_vect = NULL,
-		.compb_vect = NULL,
-		.compc_vect = NULL,
-		.ovf_vect   = NULL
-	},
 	// V-table
 	.wavegenmode       = TIMER_COUNTER1_wavegenmode,
 	.clear_wavegenmode = TIMER_COUNTER1_clear_wavegenmode,
@@ -307,26 +299,6 @@ uint8_t TIMER_COUNTER1_stop(void)
 	timer1_state = 0;
 	return timer1_state;
 }
-/*** Interrupts (AVR-GCC ISR names kept identical) ***/
-ISR(TIMER1_CAPT_vect)
-{
-	if(atmega32u4_tc1_setup.callback.capt_vect){ atmega32u4_tc1_setup.callback.capt_vect(); }
-}
-ISR(TIMER1_COMPA_vect)
-{
-	if(atmega32u4_tc1_setup.callback.compa_vect){ atmega32u4_tc1_setup.callback.compa_vect(); }
-}
-ISR(TIMER1_COMPB_vect)
-{
-	if(atmega32u4_tc1_setup.callback.compb_vect){ atmega32u4_tc1_setup.callback.compb_vect(); }
-}
-ISR(TIMER1_COMPC_vect)
-{
-	if(atmega32u4_tc1_setup.callback.compc_vect){ atmega32u4_tc1_setup.callback.compc_vect(); }
-}
-ISR(TIMER1_OVF_vect)
-{
-	if(atmega32u4_tc1_setup.callback.ovf_vect){ atmega32u4_tc1_setup.callback.ovf_vect(); }
-}
+
 /*** EOF ***/
 

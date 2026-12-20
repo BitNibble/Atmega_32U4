@@ -27,10 +27,6 @@ void ADC_disable(void);
 
 /*** Internal State ***/
 static ADC_Handler atmega32u4_adc_setup = {
-	// Callback
-	.callback = {
-		.conv_vect = NULL
-	},
 	// V-table
 	.init          = ADC_init,
 	.reference     = ADC_reference,
@@ -202,12 +198,6 @@ void ADC_enable(void)
 void ADC_disable(void)
 {
 	dev()->adc->adcsra.var &= ~((1 << ADIF) | (1 << ADEN));
-}
-
-/*** Interrupts ***/
-ISR(ADC_vect)
-{
-	if(atmega32u4_adc_setup.callback.conv_vect){ atmega32u4_adc_setup.callback.conv_vect(); }
 }
 
 /*** EOF ***/

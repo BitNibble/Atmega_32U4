@@ -23,12 +23,6 @@ uint8_t TIMER_COUNTER0_stop(void);
 
 /*** Internal State ***/
 static TC0_Handler atmega32u4_tc0_setup = {
-	// Callback
-	.callback = {
-		.compa_vect = NULL,
-		.compb_vect = NULL,
-		.ovf_vect   = NULL
-	},
 	// V-table
 	.wavegenmode       = TIMER_COUNTER0_wavegenmode,
 	.clear_wavegenmode = TIMER_COUNTER0_clear_wavegenmode,
@@ -218,20 +212,6 @@ uint8_t TIMER_COUNTER0_stop(void)
 	dev()->tc0->tccr0b.var &= ~(7 << CS00); /* No clock source (stop) */
 	timer0_state = 0;
 	return timer0_state;
-}
-
-/*** Interrupts (AVR-GCC ISR names kept identical) ***/
-ISR(TIMER0_COMPA_vect)
-{
-	if(atmega32u4_tc0_setup.callback.compa_vect){ atmega32u4_tc0_setup.callback.compa_vect(); }
-}
-ISR(TIMER0_COMPB_vect)
-{
-	if(atmega32u4_tc0_setup.callback.compb_vect){ atmega32u4_tc0_setup.callback.compb_vect(); }
-}
-ISR(TIMER0_OVF_vect)
-{
-	if(atmega32u4_tc0_setup.callback.ovf_vect){ atmega32u4_tc0_setup.callback.ovf_vect(); }
 }
 
 /*** EOF ***/
