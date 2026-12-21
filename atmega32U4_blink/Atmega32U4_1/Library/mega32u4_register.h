@@ -26,7 +26,7 @@ typedef union {
 		uint8_t l, h;
 	} par;
 	uint16_t var;
-} U_word;
+} U_dbyte;
 
 /*** REGISTER ***/
 // 0x20 - Reserved
@@ -343,7 +343,7 @@ typedef union {
 // 0x5C - Reserved
 // 0x5D - SPL (Stack Pointer Low Byte) (U_byte)
 // 0x5E - SPH (Stack Pointer High Byte) (U_byte)
-// SP (Stack Pointer) (U_word)
+// SP (Stack Pointer) (U_dbyte)
 // 0x5F - SREG (Status Register)
 typedef union {
 	struct {
@@ -517,7 +517,7 @@ typedef union {
 // 0x77 - Reserved
 // 0x78 - ADCL (ADC Data Register Low byte) (U_byte)
 // 0x79 - ADCH (ADC Data Register High byte) (U_byte)
-// ADC (ADC Data Register) (U_word)
+// ADC (ADC Data Register) (U_dbyte)
 // 0x7A - ADCSRA (ADC Control and Status Register A)
 typedef union {
 	struct {
@@ -624,19 +624,19 @@ typedef union {
 // 0x83 - Reserved
 // 0x84 - TCNT1L (Timer/Counter1 Low byte) (U_byte)
 // 0x85 - TCNT1H (Timer/Counter1 High byte) (U_byte)
-// TCNT1 (Timer/Counter1) (U_word)
+// TCNT1 (Timer/Counter1) (U_dbyte)
 // 0x86 - ICR1L (Input Capture Register 1 Low byte) (U_byte)
 // 0x87 - ICR1H (Input Capture Register 1 High byte) (U_byte)
-// ICR1 (Input Capture Register 1) (U_word)
+// ICR1 (Input Capture Register 1) (U_dbyte)
 // 0x88 - OCR1AL (Output Compare Register 1 A Low byte) (U_byte)
 // 0x89 - OCR1AH (Output Compare Register 1 A High byte) (U_byte)
-// OCR1A (Output Compare Register 1 A) (U_word)
+// OCR1A (Output Compare Register 1 A) (U_dbyte)
 // 0x8A - OCR1BL (Output Compare Register 1 B Low byte) (U_byte)
 // 0x8B - OCR1BH (Output Compare Register 1 B High byte) (U_byte)
-// OCR1B (Output Compare Register 1 B) (U_word)
+// OCR1B (Output Compare Register 1 B) (U_dbyte)
 // 0x8C - OCR1CL (Output Compare Register 1 C Low byte) (U_byte)
 // 0x8D - OCR1CH (Output Compare Register 1 C High byte) (U_byte)
-// OCR1C (Output Compare Register 1 C) (U_word)
+// OCR1C (Output Compare Register 1 C) (U_dbyte)
 // 0x8E - Reserved
 // 0x8F - Reserved
 // 0x90 - TCCR3A (Timer/Counter3 Control Register A)
@@ -676,19 +676,19 @@ typedef union {
 // 0x93 - Reserved
 // 0x94 - TCNT3L (Timer/Counter3 Low byte) (U_byte)
 // 0x95 - TCNT3H (Timer/Counter3 High byte) (U_byte)
-// TCNT3 (Timer/Counter3) (U_word)
+// TCNT3 (Timer/Counter3) (U_dbyte)
 // 0x96 - ICR3L (Input Capture Register 3 Low byte) (U_byte)
 // 0x97 - ICR3H (Input Capture Register 3 High byte) (U_byte)
-// ICR3 (Input Capture Register 3) (U_word)
+// ICR3 (Input Capture Register 3) (U_dbyte)
 // 0x98 - OCR3AL (Output Compare Register 3 A Low byte) (U_byte)
 // 0x99 - OCR3AH (Output Compare Register 3 A High byte) (U_byte)
-// OCR3A (Output Compare Register 3 A) (U_word)
+// OCR3A (Output Compare Register 3 A) (U_dbyte)
 // 0x9A - OCR3BL (Output Compare Register 3 B Low byte) (U_byte)
 // 0x9B - OCR3BH (Output Compare Register 3 B High byte) (U_byte)
-// OCR3B (Output Compare Register 3 B) (U_word)
+// OCR3B (Output Compare Register 3 B) (U_dbyte)
 // 0x9C - OCR3CL (Output Compare Register 3 C Low byte) (U_byte)
 // 0x9D - OCR3CH (Output Compare Register 3 C High byte) (U_byte)
-// OCR3C (Output Compare Register 3 C) (U_word)
+// OCR3C (Output Compare Register 3 C) (U_dbyte)
 // 0x9E - Reserved
 // 0x9F - Reserved
 // 0xA0 - Reserved

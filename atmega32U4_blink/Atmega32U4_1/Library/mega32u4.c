@@ -68,31 +68,31 @@ static dev_atmega32u4 atmega32u4_setup = {
 dev_atmega32u4* dev(void) { return (dev_atmega32u4*) &atmega32u4_setup; }
 
 // COMMON
-uint16_t ReadHLByte(U_word reg)
+uint16_t ReadHLByte(U_dbyte reg)
 {
 	uint8_t low = reg.par.l;
 	uint8_t high = reg.par.h;
 	return ((uint16_t)high << 8) | low;
 }
 
-uint16_t ReadLHByte(U_word reg)
+uint16_t ReadLHByte(U_dbyte reg)
 {
 	uint8_t low = reg.par.l;
 	uint8_t high = reg.par.h;
 	return ((uint16_t)low << 8) | high;
 }
 
-U_word WriteHLByte(uint16_t val) // AVR normal little endian
+U_dbyte WriteHLByte(uint16_t val) // AVR normal little endian
 {
-	U_word reg;
+	U_dbyte reg;
 	reg.par.h = (uint8_t)(val >> 8);
 	reg.par.l = (uint8_t)val;
 	return reg;
 }
 
-U_word WriteLHByte(uint16_t val)
+U_dbyte WriteLHByte(uint16_t val)
 {
-	U_word reg;
+	U_dbyte reg;
 	reg.par.l = (uint8_t)(val >> 8);
 	reg.par.h = (uint8_t)val;
 	return reg;

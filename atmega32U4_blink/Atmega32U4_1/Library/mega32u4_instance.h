@@ -13,6 +13,14 @@ Date:     26092025
 #include <avr/sfr_defs.h>
 
 /*** Define & Macro ***/
+#define ZERO 0
+#define ONE 1
+#define TWO 2
+#define NIBBLE_BITS 4
+#define BYTE_BITS 8
+#define DBYTE_BITS 16
+#define WORD_BITS 32
+
 #define Atmega32U4_GPWR_Address 0x0000
 #define Atmega32U4_GPIAR_Address 0x001A
 #define Atmega32U4_AnalogComparator_Address 0x0050
@@ -67,16 +75,16 @@ typedef volatile struct {
 	uint8_t r23; // 0x17
 	uint8_t r24; // 0x18
 	uint8_t r25; // 0x19
-	U_word X; // 0x1A 0x1B
-	U_word Y; // 0x1C 0x1D
-	U_word Z; // 0x1E 0x1F
+	U_dbyte X; // 0x1A 0x1B
+	U_dbyte Y; // 0x1C 0x1D
+	U_dbyte Z; // 0x1E 0x1F
 } Atmega32U4_GPWR;
 
 // Indirect Address Register
 typedef volatile struct {
-	U_word X; // 0x1A 0x1B
-	U_word Y; // 0x1C 0x1D
-	U_word Z; // 0x1E 0x1F
+	U_dbyte X; // 0x1A 0x1B
+	U_dbyte Y; // 0x1C 0x1D
+	U_dbyte Z; // 0x1E 0x1F
 } Atmega32U4_GPIAR;
 
 // Analog Comparator (AC)
@@ -90,7 +98,7 @@ typedef volatile struct {
 
 // Analog to Digital Converter (ADC)
 typedef volatile struct {
-	U_word adc; // 0x78 0x79
+	U_dbyte adc; // 0x78 0x79
 	ADCSRA_type adcsra; // 0x7A
 	ADCSRB_type adcsrb; // 0x7B
 	ADMUX_type admux; // 0x7C
@@ -116,7 +124,7 @@ typedef volatile struct {
 	uint8_t fill3[5];
 	RAMPZ_type rampz; // 0x5B
 	uint8_t eind; // 0x5C
-	U_word sp; // 0x5D 0x5E
+	U_dbyte sp; // 0x5D 0x5E
 	SREG_type sreg; // 0x5F
 	uint8_t fill4;
 	CLKPR_type clkpr; // 0x61
@@ -233,11 +241,11 @@ typedef volatile struct {
 	TCCR1B_type tccr1b; // 0x81
 	TCCR1C_type tccr1c; // 0x82
 	uint8_t fill4;
-	U_word tcnt1; // 0x84 0x85
-	U_word icr1; // 0x86 0x87
-	U_word ocr1a; // 0x88 0x89
-	U_word ocr1b; // 0x8A 0x8B
-	U_word ocr1c; // 0x8C 0x8D
+	U_dbyte tcnt1; // 0x84 0x85
+	U_dbyte icr1; // 0x86 0x87
+	U_dbyte ocr1a; // 0x88 0x89
+	U_dbyte ocr1b; // 0x8A 0x8B
+	U_dbyte ocr1c; // 0x8C 0x8D
 } Atmega32U4_TimerCounter1;
 
 // Timer/Counter, 16-bit (TC3) (ADDED: GTCCR at 0x43)
@@ -252,11 +260,11 @@ typedef volatile struct {
 	TCCR3B_type tccr3b; // 0x91
 	TCCR3C_type tccr3c; // 0x92
 	uint8_t fill4;
-	U_word tcnt3; // 0x94 0x95
-	U_word icr3; // 0x96 0x97
-	U_word ocr3a; // 0x98 0x99
-	U_word ocr3b; // 0x9A 0x9B
-	U_word ocr3c; // 0x9C 0x9D
+	U_dbyte tcnt3; // 0x94 0x95
+	U_dbyte icr3; // 0x96 0x97
+	U_dbyte ocr3a; // 0x98 0x99
+	U_dbyte ocr3b; // 0x9A 0x9B
+	U_dbyte ocr3c; // 0x9C 0x9D
 } Atmega32U4_TimerCounter3;
 
 // Timer/Counter, 10-bit (TC4) (ADDED: GTCCR at 0x43)

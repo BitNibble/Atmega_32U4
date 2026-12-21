@@ -42,6 +42,7 @@ C_SRCS +=  \
 ../Library/atcommands.c \
 ../Library/atmega32u4_ac.c \
 ../Library/atmega32U4_adc.c \
+../Library/atmega32u4_analog.c \
 ../Library/atmega32u4_exint.c \
 ../Library/atmega32u4_irq.c \
 ../Library/atmega32u4_spi.c \
@@ -80,6 +81,7 @@ Library/74hc595.o \
 Library/atcommands.o \
 Library/atmega32u4_ac.o \
 Library/atmega32U4_adc.o \
+Library/atmega32u4_analog.o \
 Library/atmega32u4_exint.o \
 Library/atmega32u4_irq.o \
 Library/atmega32u4_spi.o \
@@ -111,6 +113,7 @@ Library/74hc595.o \
 Library/atcommands.o \
 Library/atmega32u4_ac.o \
 Library/atmega32U4_adc.o \
+Library/atmega32u4_analog.o \
 Library/atmega32u4_exint.o \
 Library/atmega32u4_irq.o \
 Library/atmega32u4_spi.o \
@@ -142,6 +145,7 @@ Library/74hc595.d \
 Library/atcommands.d \
 Library/atmega32u4_ac.d \
 Library/atmega32U4_adc.d \
+Library/atmega32u4_analog.d \
 Library/atmega32u4_exint.d \
 Library/atmega32u4_irq.d \
 Library/atmega32u4_spi.d \
@@ -173,6 +177,7 @@ Library/74hc595.d \
 Library/atcommands.d \
 Library/atmega32u4_ac.d \
 Library/atmega32U4_adc.d \
+Library/atmega32u4_analog.d \
 Library/atmega32u4_exint.d \
 Library/atmega32u4_irq.d \
 Library/atmega32u4_spi.d \
@@ -235,6 +240,13 @@ Library/atmega32u4_ac.o: ../Library/atmega32u4_ac.c
 	
 
 Library/atmega32U4_adc.o: ../Library/atmega32U4_adc.c
+	@echo Building file: $<
+	@echo Invoking: XC8 C Compiler : 2.36
+	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Library/atmega32u4_analog.o: ../Library/atmega32u4_analog.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

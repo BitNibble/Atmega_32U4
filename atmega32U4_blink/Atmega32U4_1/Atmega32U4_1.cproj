@@ -194,6 +194,12 @@
     <Compile Include="Library\atmega32U4_adc.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Library\atmega32u4_analog.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32u4_analog.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Library\atmega32u4_exint.c">
       <SubType>compile</SubType>
     </Compile>

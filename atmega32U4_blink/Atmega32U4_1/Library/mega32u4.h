@@ -67,10 +67,10 @@ typedef struct {
 dev_atmega32u4* dev(void);
 
 /*** Common ***/
-uint16_t ReadHLByte(U_word reg);
-uint16_t ReadLHByte(U_word reg);
-U_word WriteHLByte(uint16_t val);
-U_word WriteLHByte(uint16_t val);
+uint16_t ReadHLByte(U_dbyte reg);
+uint16_t ReadLHByte(U_dbyte reg);
+U_dbyte WriteHLByte(uint16_t val);
+U_dbyte WriteLHByte(uint16_t val);
 uint16_t SwapByte(uint16_t num);
 uint8_t ByteMask(uint8_t target, uint8_t mask);
 void ByteSet(uint8_t* target, uint8_t set);

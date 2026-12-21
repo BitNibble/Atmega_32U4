@@ -10,6 +10,8 @@ Library\atmega32u4_ac.c
 
 Library\atmega32U4_adc.c
 
+Library\atmega32u4_analog.c
+
 Library\atmega32u4_exint.c
 
 Library\atmega32u4_irq.c
