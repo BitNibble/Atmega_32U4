@@ -317,7 +317,7 @@ int main(void) {
 	adc_enable();
 
 	tc1()->callback.compa_vect = toggle;
-	tc1_enable(4, 2);
+	tc1_enable(15, 2);
 	tc1()->compareA(7812); // Fixed 1 Hz blink (16MHz / 1024 / 7812 = 2 toggles/sec = 1 Hz)
 	tc1()->compareA(2812); // Fixed 1 Hz blink (16MHz / 1024 / 7812 = 2 toggles/sec = 1 Hz)
 	tc1()->start(1024);

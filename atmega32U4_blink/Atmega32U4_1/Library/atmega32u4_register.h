@@ -11,7 +11,6 @@ Date:     26092025
 /*** Library ***/
 #include <stdint.h>
 #include <inttypes.h>
-#include <stddef.h>
 
 /*** Base Typedef ***/
 typedef union {

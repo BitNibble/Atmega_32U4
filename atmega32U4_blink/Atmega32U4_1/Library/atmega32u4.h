@@ -20,7 +20,7 @@ Date:     26092025
 
 /*** Library ***/
 #include <avr/io.h>
-#include "mega32u4_instance.h"
+#include "atmega32u4_instance.h"
 #include "atmega32u4_irq.h"
 #include <avr/boot.h>
 #include <avr/fuse.h>
@@ -34,7 +34,7 @@ Date:     26092025
 /*******************************************************************/
 /********************** ATMEGA 32U4 IMAGE **************************/
 /*******************************************************************/
-typedef struct {
+typedef const struct {
 	//		Second Layer
 	Atmega32U4_GPIAR* const gpiar;
 	Atmega32U4_AnalogComparator* const ac;

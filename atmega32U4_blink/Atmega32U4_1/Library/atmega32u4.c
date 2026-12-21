@@ -6,7 +6,7 @@ Hardware: Atmega32U4
 Date:     26092025
 *********************************************************************/
 /*** File Library ***/
-#include "mega32u4.h"
+#include "atmega32u4.h"
 
 /*** Internal Function Prototypes ***/
 void EnablePeripheral(uint16_t peripheral_base);

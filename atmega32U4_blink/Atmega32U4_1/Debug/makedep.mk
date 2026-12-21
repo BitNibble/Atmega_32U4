@@ -8,7 +8,7 @@ Library\atcommands.c
 
 Library\atmega32u4_ac.c
 
-Library\atmega32U4_adc.c
+Library\atmega32u4_adc.c
 
 Library\atmega32u4_analog.c
 
@@ -18,17 +18,17 @@ Library\atmega32u4_irq.c
 
 Library\atmega32u4_spi.c
 
-Library\atmega32U4_timer0.c
+Library\atmega32u4_timer0.c
 
-Library\atmega32U4_timer1.c
+Library\atmega32u4_timer1.c
 
-Library\atmega32U4_timer3.c
+Library\atmega32u4_timer3.c
 
-Library\atmega32U4_timer4.c
+Library\atmega32u4_timer4.c
 
-Library\atmega32U4_twi.c
+Library\atmega32u4_twi.c
 
-Library\atmega32U4_uart.c
+Library\atmega32u4_uart.c
 
 Library\atmega32u4_usb.c
 
@@ -50,7 +50,7 @@ Library\lcd.c
 
 Library\lcd2p.c
 
-Library\mega32u4.c
+Library\atmega32u4.c
 
 Library\mm74c923.c
 

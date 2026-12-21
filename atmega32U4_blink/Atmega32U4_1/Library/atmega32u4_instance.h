@@ -9,8 +9,9 @@ Date:     26092025
 #define _ATMEGA32U4_INSTANCE_H_
 
 /*** Library ***/
-#include "mega32u4_register.h"
+#include "atmega32u4_register.h"
 #include <avr/sfr_defs.h>
+#include <stddef.h>
 
 /*** Define & Macro ***/
 #define ZERO 0

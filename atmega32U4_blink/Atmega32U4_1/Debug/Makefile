@@ -41,17 +41,17 @@ C_SRCS +=  \
 ../Library/74hc595.c \
 ../Library/atcommands.c \
 ../Library/atmega32u4_ac.c \
-../Library/atmega32U4_adc.c \
+../Library/atmega32u4_adc.c \
 ../Library/atmega32u4_analog.c \
 ../Library/atmega32u4_exint.c \
 ../Library/atmega32u4_irq.c \
 ../Library/atmega32u4_spi.c \
-../Library/atmega32U4_timer0.c \
-../Library/atmega32U4_timer1.c \
-../Library/atmega32U4_timer3.c \
-../Library/atmega32U4_timer4.c \
-../Library/atmega32U4_twi.c \
-../Library/atmega32U4_uart.c \
+../Library/atmega32u4_timer0.c \
+../Library/atmega32u4_timer1.c \
+../Library/atmega32u4_timer3.c \
+../Library/atmega32u4_timer4.c \
+../Library/atmega32u4_twi.c \
+../Library/atmega32u4_uart.c \
 ../Library/atmega32u4_usb.c \
 ../Library/atmega_eeprom.c \
 ../Library/buffer.c \
@@ -62,7 +62,7 @@ C_SRCS +=  \
 ../Library/keypad.c \
 ../Library/lcd.c \
 ../Library/lcd2p.c \
-../Library/mega32u4.c \
+../Library/atmega32u4.c \
 ../Library/mm74c923.c \
 ../Library/rotenc.c \
 ../Library/watch.c \
@@ -80,17 +80,17 @@ OBJS +=  \
 Library/74hc595.o \
 Library/atcommands.o \
 Library/atmega32u4_ac.o \
-Library/atmega32U4_adc.o \
+Library/atmega32u4_adc.o \
 Library/atmega32u4_analog.o \
 Library/atmega32u4_exint.o \
 Library/atmega32u4_irq.o \
 Library/atmega32u4_spi.o \
-Library/atmega32U4_timer0.o \
-Library/atmega32U4_timer1.o \
-Library/atmega32U4_timer3.o \
-Library/atmega32U4_timer4.o \
-Library/atmega32U4_twi.o \
-Library/atmega32U4_uart.o \
+Library/atmega32u4_timer0.o \
+Library/atmega32u4_timer1.o \
+Library/atmega32u4_timer3.o \
+Library/atmega32u4_timer4.o \
+Library/atmega32u4_twi.o \
+Library/atmega32u4_uart.o \
 Library/atmega32u4_usb.o \
 Library/atmega_eeprom.o \
 Library/buffer.o \
@@ -101,7 +101,7 @@ Library/hx711.o \
 Library/keypad.o \
 Library/lcd.o \
 Library/lcd2p.o \
-Library/mega32u4.o \
+Library/atmega32u4.o \
 Library/mm74c923.o \
 Library/rotenc.o \
 Library/watch.o \
@@ -112,17 +112,17 @@ OBJS_AS_ARGS +=  \
 Library/74hc595.o \
 Library/atcommands.o \
 Library/atmega32u4_ac.o \
-Library/atmega32U4_adc.o \
+Library/atmega32u4_adc.o \
 Library/atmega32u4_analog.o \
 Library/atmega32u4_exint.o \
 Library/atmega32u4_irq.o \
 Library/atmega32u4_spi.o \
-Library/atmega32U4_timer0.o \
-Library/atmega32U4_timer1.o \
-Library/atmega32U4_timer3.o \
-Library/atmega32U4_timer4.o \
-Library/atmega32U4_twi.o \
-Library/atmega32U4_uart.o \
+Library/atmega32u4_timer0.o \
+Library/atmega32u4_timer1.o \
+Library/atmega32u4_timer3.o \
+Library/atmega32u4_timer4.o \
+Library/atmega32u4_twi.o \
+Library/atmega32u4_uart.o \
 Library/atmega32u4_usb.o \
 Library/atmega_eeprom.o \
 Library/buffer.o \
@@ -133,7 +133,7 @@ Library/hx711.o \
 Library/keypad.o \
 Library/lcd.o \
 Library/lcd2p.o \
-Library/mega32u4.o \
+Library/atmega32u4.o \
 Library/mm74c923.o \
 Library/rotenc.o \
 Library/watch.o \
@@ -144,17 +144,17 @@ C_DEPS +=  \
 Library/74hc595.d \
 Library/atcommands.d \
 Library/atmega32u4_ac.d \
-Library/atmega32U4_adc.d \
+Library/atmega32u4_adc.d \
 Library/atmega32u4_analog.d \
 Library/atmega32u4_exint.d \
 Library/atmega32u4_irq.d \
 Library/atmega32u4_spi.d \
-Library/atmega32U4_timer0.d \
-Library/atmega32U4_timer1.d \
-Library/atmega32U4_timer3.d \
-Library/atmega32U4_timer4.d \
-Library/atmega32U4_twi.d \
-Library/atmega32U4_uart.d \
+Library/atmega32u4_timer0.d \
+Library/atmega32u4_timer1.d \
+Library/atmega32u4_timer3.d \
+Library/atmega32u4_timer4.d \
+Library/atmega32u4_twi.d \
+Library/atmega32u4_uart.d \
 Library/atmega32u4_usb.d \
 Library/atmega_eeprom.d \
 Library/buffer.d \
@@ -165,7 +165,7 @@ Library/hx711.d \
 Library/keypad.d \
 Library/lcd.d \
 Library/lcd2p.d \
-Library/mega32u4.d \
+Library/atmega32u4.d \
 Library/mm74c923.d \
 Library/rotenc.d \
 Library/watch.d \
@@ -176,17 +176,17 @@ C_DEPS_AS_ARGS +=  \
 Library/74hc595.d \
 Library/atcommands.d \
 Library/atmega32u4_ac.d \
-Library/atmega32U4_adc.d \
+Library/atmega32u4_adc.d \
 Library/atmega32u4_analog.d \
 Library/atmega32u4_exint.d \
 Library/atmega32u4_irq.d \
 Library/atmega32u4_spi.d \
-Library/atmega32U4_timer0.d \
-Library/atmega32U4_timer1.d \
-Library/atmega32U4_timer3.d \
-Library/atmega32U4_timer4.d \
-Library/atmega32U4_twi.d \
-Library/atmega32U4_uart.d \
+Library/atmega32u4_timer0.d \
+Library/atmega32u4_timer1.d \
+Library/atmega32u4_timer3.d \
+Library/atmega32u4_timer4.d \
+Library/atmega32u4_twi.d \
+Library/atmega32u4_uart.d \
 Library/atmega32u4_usb.d \
 Library/atmega_eeprom.d \
 Library/buffer.d \
@@ -197,7 +197,7 @@ Library/hx711.d \
 Library/keypad.d \
 Library/lcd.d \
 Library/lcd2p.d \
-Library/mega32u4.d \
+Library/atmega32u4.d \
 Library/mm74c923.d \
 Library/rotenc.d \
 Library/watch.d \
@@ -239,7 +239,7 @@ Library/atmega32u4_ac.o: ../Library/atmega32u4_ac.c
 	@echo Finished building: $<
 	
 
-Library/atmega32U4_adc.o: ../Library/atmega32U4_adc.c
+Library/atmega32u4_adc.o: ../Library/atmega32u4_adc.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
@@ -274,42 +274,42 @@ Library/atmega32u4_spi.o: ../Library/atmega32u4_spi.c
 	@echo Finished building: $<
 	
 
-Library/atmega32U4_timer0.o: ../Library/atmega32U4_timer0.c
+Library/atmega32u4_timer0.o: ../Library/atmega32u4_timer0.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
 	@echo Finished building: $<
 	
 
-Library/atmega32U4_timer1.o: ../Library/atmega32U4_timer1.c
+Library/atmega32u4_timer1.o: ../Library/atmega32u4_timer1.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
 	@echo Finished building: $<
 	
 
-Library/atmega32U4_timer3.o: ../Library/atmega32U4_timer3.c
+Library/atmega32u4_timer3.o: ../Library/atmega32u4_timer3.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
 	@echo Finished building: $<
 	
 
-Library/atmega32U4_timer4.o: ../Library/atmega32U4_timer4.c
+Library/atmega32u4_timer4.o: ../Library/atmega32u4_timer4.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
 	@echo Finished building: $<
 	
 
-Library/atmega32U4_twi.o: ../Library/atmega32U4_twi.c
+Library/atmega32u4_twi.o: ../Library/atmega32u4_twi.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
 	@echo Finished building: $<
 	
 
-Library/atmega32U4_uart.o: ../Library/atmega32U4_uart.c
+Library/atmega32u4_uart.o: ../Library/atmega32u4_uart.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
@@ -386,7 +386,7 @@ Library/lcd2p.o: ../Library/lcd2p.c
 	@echo Finished building: $<
 	
 
-Library/mega32u4.o: ../Library/mega32u4.c
+Library/atmega32u4.o: ../Library/atmega32u4.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega32U4  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega32U4__ -DDEBUG  -I"../Library"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

@@ -9,7 +9,7 @@ Date:     21/12/2026
 #define _ATMEGA32U4_UART_H_
 
 /*** Global Library ***/
-#include "mega32u4.h"
+#include "atmega32u4.h"
 
 /*** Global Constant & Macro ***/
 #if !defined(__AVR_ATmega16U4__) && !defined(__AVR_ATmega32U4__)

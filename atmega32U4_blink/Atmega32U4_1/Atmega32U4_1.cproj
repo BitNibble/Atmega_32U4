@@ -188,10 +188,10 @@
     <Compile Include="Library\atmega32u4_ac.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_adc.c">
+    <Compile Include="Library\atmega32u4_adc.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_adc.h">
+    <Compile Include="Library\atmega32u4_adc.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\atmega32u4_analog.c">
@@ -218,40 +218,40 @@
     <Compile Include="Library\atmega32u4_spi.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_timer0.c">
+    <Compile Include="Library\atmega32u4_timer0.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_timer0.h">
+    <Compile Include="Library\atmega32u4_timer0.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_timer1.c">
+    <Compile Include="Library\atmega32u4_timer1.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_timer1.h">
+    <Compile Include="Library\atmega32u4_timer1.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_timer3.c">
+    <Compile Include="Library\atmega32u4_timer3.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_timer3.h">
+    <Compile Include="Library\atmega32u4_timer3.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_timer4.c">
+    <Compile Include="Library\atmega32u4_timer4.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_timer4.h">
+    <Compile Include="Library\atmega32u4_timer4.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_twi.c">
+    <Compile Include="Library\atmega32u4_twi.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_twi.h">
+    <Compile Include="Library\atmega32u4_twi.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_uart.c">
+    <Compile Include="Library\atmega32u4_uart.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32U4_uart.h">
+    <Compile Include="Library\atmega32u4_uart.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\atmega32u4_usb.c">
@@ -317,16 +317,16 @@
     <Compile Include="Library\lfsm.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\mega32u4.c">
+    <Compile Include="Library\atmega32u4.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\mega32u4.h">
+    <Compile Include="Library\atmega32u4.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\mega32u4_instance.h">
+    <Compile Include="Library\atmega32u4_instance.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\mega32u4_register.h">
+    <Compile Include="Library\atmega32u4_register.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\mm74c923.c">
