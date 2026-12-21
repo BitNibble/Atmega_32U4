@@ -21,15 +21,8 @@ Date:     10/12/2026
 #define AC_FALLING_EDGE 2
 #define AC_RISING_EDGE  3
 
-/*** Callback ***/
-typedef struct {
-    void (*comp_vect)(void);
-} AC_Callback;
-
 /*** Handler ***/
 typedef struct {
-    AC_Callback callback;
-
     /*** V-Table ***/
     void (*init)(void);
     void (*enable)(void);

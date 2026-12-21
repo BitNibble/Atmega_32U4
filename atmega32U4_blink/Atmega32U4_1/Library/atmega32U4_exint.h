@@ -3,7 +3,7 @@
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32U4
-Date:     10/12/2026
+Date:     21/12/2026
 **********************************************************************/
 #ifndef _ATMEGA32U4_EXINT_H_
 #define _ATMEGA32U4_EXINT_H_
@@ -22,20 +22,8 @@ Date:     10/12/2026
 #define EXINT_FALLING_EDGE 2
 #define EXINT_RISING_EDGE  3
 
-/*** Callback ***/
-typedef struct {
-    void (*int0_vect)(void);
-    void (*int1_vect)(void);
-    void (*int2_vect)(void);
-    void (*int3_vect)(void);
-    void (*int6_vect)(void);
-    void (*pcint0_vect)(void);
-} EXINT_Callback;
-
 /*** Handler ***/
 typedef struct {
-    EXINT_Callback callback;
-
     /*** V-Table ***/
     void (*init)(void);
     void (*int0)(uint8_t sense);           // PD0

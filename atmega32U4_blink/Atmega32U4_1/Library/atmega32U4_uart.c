@@ -1,60 +1,69 @@
 /*************************************************************************
-    ATMEGA32U4_UART
+    ATMEGA32U4_UART (Interrupt-Driven Overwrite RX/TX with Frame Delimiter)
 Author:   Sergio Manuel Santos <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32u4 by ETT ET-BASE
-Date:     10/12/2026
+Date:     21/12/2026
 *************************************************************************/
 /*** File Library ***/
-#include "atmega32U4_uart.h"
-#include "buffer.h"
+#include "atmega32u4_uart.h"
 
 /*** File Constant & Macro ***/
-#if ( ( UART_RX_BUFFER_SIZE ) >= ( RAMEND - 0x60 ) )
-	#error "size of UART_RX_BUFFER_SIZE larger than size of SRAM"
+#if ( ( UART_RX_BUFFER_SIZE + UART_TX_BUFFER_SIZE ) >= ( RAMEND - 0x60 ) )
+	#error "size of UART buffers larger than size of SRAM"
 #endif
 
 #define BAUD_RATE_ASYNCHRONOUS_NORMAL_MODE(baudRate, xtalCpu) (((xtalCpu) / ((baudRate) * 16UL)) - 1UL)
 #define BAUD_RATE_ASYNCHRONOUS_DOUBLE_SPEED(baudRate, xtalCpu) ((((xtalCpu) / ((baudRate) * 8UL)) - 1UL) | 0x8000)
 
 /*** File Variable ***/
-static BUFF rxbuff;
 static volatile UARTvar UART_Rx;
 static UARTvar UART_RxBuf[UART_RX_BUFFER_SIZE + 1];
+static volatile uint8_t rx_idx;
+static volatile uint8_t rx_overwrite_next;
+
+static UARTvar UART_TxBuf[UART_TX_BUFFER_SIZE + 1];
+static volatile uint8_t tx_idx;
+static volatile uint8_t tx_len;
 
 /*** Procedure and Function declaration ***/
 void UART_enable(uint32_t baudrate, uint8_t FDbits, uint8_t Stopbits, uint8_t Parity);
 UARTvar UART_read(void);
 UARTvar UART_getch(void);
 UARTvar* UART_gets(void);
+uint8_t UART_available(void);
 void UART_rxflush(void);
 void UART_write(UARTvar data);
 void UART_putch(UARTvar c);
 void UART_puts(const UARTvar* s);
 void UART_disable(void);
+
 void USART1_RX_ISR(void);
+void USART1_UDRE_ISR(void);
 
 /*** Internal State ***/
 static UART_Handler atmega32u4_uart_setup = {
     // Parameters
     .par = {
-        .baudrate   = 9600UL,
-        .ubrr       = 103U,
-        .FDbits     = 8U,
-        .Stopbits   = 1U,
-        .Parity     = NONE,
-        .last_error = 0U
+        .baudrate    = 9600UL,
+        .ubrr        = 103U,
+        .FDbits      = 8U,
+        .Stopbits    = 1U,
+        .Parity      = NONE,
+        .last_error  = 0U,
+        .frame_ready = 0U
     },
     // V-table
-    .enable  = UART_enable,
-    .read    = UART_read,
-    .getch   = UART_getch,
-    .gets    = UART_gets,
-    .rxflush = UART_rxflush,
-    .write   = UART_write,
-    .putch   = UART_putch,
-    .puts    = UART_puts,
-    .disable = UART_disable
+    .enable    = UART_enable,
+    .read      = UART_read,
+    .getch     = UART_getch,
+    .gets      = UART_gets,
+    .available = UART_available,
+    .rxflush   = UART_rxflush,
+    .write     = UART_write,
+    .putch     = UART_putch,
+    .puts      = UART_puts,
+    .disable   = UART_disable
 };
 
 UART_Handler* uart(void){ return &atmega32u4_uart_setup; }
@@ -77,10 +86,18 @@ void UART_enable(uint32_t baudrate, uint8_t FDbits, uint8_t Stopbits, uint8_t Pa
         dev()->portd->ddr.var  &= ~(1 << 2);
         dev()->portd->port.var |= (1 << 2);
 
-        // Initialize RX ring buffer before enabling RX interrupt
+        // Initialize RX and TX buffers
         UART_Rx = 0;
-        atmega32u4_uart_setup.par.last_error = 0;
-        rxbuff = BUFFenable(UART_RX_BUFFER_SIZE, UART_RxBuf);
+        rx_idx = 0;
+        rx_overwrite_next = 0;
+        UART_RxBuf[0] = '\0';
+
+        tx_idx = 0;
+        tx_len = 0;
+        UART_TxBuf[0] = '\0';
+
+        atmega32u4_uart_setup.par.last_error  = 0;
+        atmega32u4_uart_setup.par.frame_ready = 0;
 
         // Calculate UBRR value (use 2x speed for high baud rates >= 57600)
         if(baudrate >= 57600UL){
@@ -152,9 +169,11 @@ void UART_enable(uint32_t baudrate, uint8_t FDbits, uint8_t Stopbits, uint8_t Pa
                 break;
         }
 
-		irq()->uart->usart1->rxc = USART1_RX_ISR;
-		
-        // Enable USART1 receiver, transmitter, and RX complete interrupt
+        // Register IRQ callbacks
+        irq()->uart->usart1->rxc  = USART1_RX_ISR;
+        irq()->uart->usart1->udre = USART1_UDRE_ISR;
+
+        // Enable receiver, transmitter, and RX complete interrupt (UDRIE1 enabled on TX)
         dev()->usart1->ucsr1b.var |= (1 << RXCIE1) | (1 << RXEN1) | (1 << TXEN1);
     }
 
@@ -179,18 +198,40 @@ UARTvar UART_getch(void)
 
 UARTvar* UART_gets(void)
 {
-    return rxbuff.raw(&rxbuff.par);
+    atmega32u4_uart_setup.par.frame_ready = 0;
+    return UART_RxBuf;
+}
+
+uint8_t UART_available(void)
+{
+    return atmega32u4_uart_setup.par.frame_ready;
 }
 
 void UART_rxflush(void)
 {
-    rxbuff.flush(&rxbuff.par);
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+    {
+        UART_Rx = 0;
+        rx_idx = 0;
+        rx_overwrite_next = 0;
+        UART_RxBuf[0] = '\0';
+        atmega32u4_uart_setup.par.frame_ready = 0;
+    }
 }
 
 void UART_write(UARTvar data)
 {
-    while(!(dev()->usart1->ucsr1a.var & (1 << UDRE1)));
-    dev()->usart1->udr1.var = data;
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+    {
+        // Overwrite TX buffer with single latest byte
+        UART_TxBuf[0] = data;
+        UART_TxBuf[1] = '\0';
+        tx_idx = 0;
+        tx_len = 1;
+
+        // Enable Data Register Empty interrupt to transmit asynchronously
+        dev()->usart1->ucsr1b.var |= (1 << UDRIE1);
+    }
 }
 
 void UART_putch(UARTvar c)
@@ -200,25 +241,83 @@ void UART_putch(UARTvar c)
 
 void UART_puts(const UARTvar* s)
 {
-    while(*s){
-        UART_putch(*(s++));
+    uint8_t i = 0;
+
+    if(!s || !s[0]){
+        return;
+    }
+
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+    {
+        // Overwrite TX buffer from index 0 with the newest outgoing message
+        while(s[i] != '\0' && i < UART_TX_BUFFER_SIZE){
+            UART_TxBuf[i] = s[i];
+            i++;
+        }
+        UART_TxBuf[i] = '\0';
+        tx_idx = 0;
+        tx_len = i;
+
+        // Trigger interrupt-driven transmission
+        dev()->usart1->ucsr1b.var |= (1 << UDRIE1);
     }
 }
 
 void UART_disable(void)
 {
-    dev()->usart1->ucsr1b.var = 0x00;
-    dev()->cpu->prr1.var |= (1 << PRUSART1);
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+    {
+        dev()->usart1->ucsr1b.var = 0x00;
+        irq()->uart->usart1->rxc  = NULL;
+        irq()->uart->usart1->udre = NULL;
+
+        UART_Rx = 0;
+        rx_idx = 0;
+        rx_overwrite_next = 0;
+        UART_RxBuf[0] = '\0';
+
+        tx_idx = 0;
+        tx_len = 0;
+        UART_TxBuf[0] = '\0';
+
+        atmega32u4_uart_setup.par.frame_ready = 0;
+        dev()->cpu->prr1.var |= (1 << PRUSART1);
+    }
 }
 
 /*** Interrupts ***/
 void USART1_RX_ISR(void)
 {
     uint8_t usr = dev()->usart1->ucsr1a.var;
-    atmega32u4_uart_setup.par.last_error = (usr & ((1 << FE1) | (1 << DOR1)));
+    atmega32u4_uart_setup.par.last_error = (usr & ((1 << FE1) | (1 << DOR1) | (1 << UPE1)));
 
-    UART_Rx = dev()->usart1->udr1.var;
-    rxbuff.push(&rxbuff.par, UART_Rx);
+    UARTvar data = dev()->usart1->udr1.var;
+    UART_Rx = data;
+
+    // Start overwriting from index 0 when previous frame completed or buffer hit capacity
+    if(rx_overwrite_next || rx_idx >= UART_RX_BUFFER_SIZE){
+        rx_idx = 0;
+        rx_overwrite_next = 0;
+        atmega32u4_uart_setup.par.frame_ready = 0;
+    }
+
+    UART_RxBuf[rx_idx++] = data;
+    UART_RxBuf[rx_idx]   = '\0';
+
+    if(data == UART_FRAME_DELIMITER){
+        rx_overwrite_next = 1;
+        atmega32u4_uart_setup.par.frame_ready = 1;
+    }
+}
+
+void USART1_UDRE_ISR(void)
+{
+    if(tx_idx < tx_len){
+        dev()->usart1->udr1.var = UART_TxBuf[tx_idx++];
+    } else {
+        // Message complete: disable UDRE interrupt until next write/puts
+        dev()->usart1->ucsr1b.var &= ~(1 << UDRIE1);
+    }
 }
 
 /*** EOF ***/

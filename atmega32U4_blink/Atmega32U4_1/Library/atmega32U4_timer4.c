@@ -3,11 +3,11 @@ ATMEGA32U4_TIMER4
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32U4
-Date:     27/10/2025
+Date:     21/12/2026
 **********************************************************************/
 
 /*** Library ***/
-#include "atmega32U4_timer4.h"
+#include "atmega32u4_timer4.h"
 
 /*** Procedure declarations ***/
 void TIMER_COUNTER4_wavegenmode(uint8_t mode);
@@ -45,6 +45,25 @@ static TC4_Handler atmega32u4_tc4_setup = {
 };
 uint8_t timer4_state;
 
+/*** Helper: Sync PWM4A/B/D bits if compare outputs are already enabled ***/
+static void TIMER_COUNTER4_sync_pwm_outputs(void)
+{
+	uint8_t is_pwm = (dev()->tc4->tccr4b.par.pwm4x || (dev()->tc4->tccr4d.par.wgm4 != 0)) ? 1 : 0;
+
+	if(dev()->tc4->tccr4a.var & (3 << COM4A0)){
+		if(is_pwm) dev()->tc4->tccr4a.var |= (1 << PWM4A);
+		else       dev()->tc4->tccr4a.var &= ~(1 << PWM4A);
+	}
+	if(dev()->tc4->tccr4a.var & (3 << COM4B0)){
+		if(is_pwm) dev()->tc4->tccr4a.var |= (1 << PWM4B);
+		else       dev()->tc4->tccr4a.var &= ~(1 << PWM4B);
+	}
+	if(dev()->tc4->tccr4c.var & (3 << COM4D0)){
+		if(is_pwm) dev()->tc4->tccr4c.var |= (1 << PWM4D);
+		else       dev()->tc4->tccr4c.var &= ~(1 << PWM4D);
+	}
+}
+
 /*** Handler ***/
 void tc4_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
@@ -74,24 +93,24 @@ void TIMER_COUNTER4_wavegenmode(uint8_t mode)
 {
 	TIMER_COUNTER4_clear_wavegenmode();
 	switch(mode){
-		// Fast PWM - OCR4C TOP TOP
+		// Fast PWM - OCR4C TOP
 		case 0:
 		dev()->tc4->tccr4b.par.pwm4x = 1;
 		break;
-		// Phase and Frequency Correct PWM - OCR4C BOTTOM BOTTOM
+		// Phase and Frequency Correct PWM - OCR4C TOP
 		case 1:
 		dev()->tc4->tccr4b.par.pwm4x = 1;
-		dev()->tc4->tccr4d.var |= (1 << WGM40);
+		dev()->tc4->tccr4d.var = (dev()->tc4->tccr4d.var & ~(1 << FPF4)) | (1 << WGM40);
 		break;
-		// PWM6 / Single-slope - OCR4C TOP TOP
+		// PWM6 / Single-slope - OCR4C TOP
 		case 2:
 		dev()->tc4->tccr4b.par.pwm4x = 1;
-		dev()->tc4->tccr4d.var |= (1 << WGM41);
+		dev()->tc4->tccr4d.var = (dev()->tc4->tccr4d.var & ~(1 << FPF4)) | (1 << WGM41);
 		break;
-		// PWM6 / Dual-slope - OCR4C BOTTOM BOTTOM
+		// PWM6 / Dual-slope - OCR4C TOP
 		case 3:
 		dev()->tc4->tccr4b.par.pwm4x = 1;
-		dev()->tc4->tccr4d.var |= ((1 << WGM41) | (1 << WGM40));
+		dev()->tc4->tccr4d.var = (dev()->tc4->tccr4d.var & ~(1 << FPF4)) | (1 << WGM41) | (1 << WGM40);
 		break;
 		// Normal - OCR4C Immediate TOP (non-PWM)
 		case 4:
@@ -100,11 +119,14 @@ void TIMER_COUNTER4_wavegenmode(uint8_t mode)
 		default:
 		break;
 	}
+	TIMER_COUNTER4_sync_pwm_outputs();
 }
+
 void TIMER_COUNTER4_clear_wavegenmode(void)
 {
 	dev()->tc4->tccr4b.par.pwm4x = 0;
-	dev()->tc4->tccr4d.var &= ~((1 << WGM41) | (1 << WGM40));
+	dev()->tc4->tccr4d.var &= ~((1 << FPF4) | (1 << WGM41) | (1 << WGM40));
+	TIMER_COUNTER4_sync_pwm_outputs();
 }
 
 /*** Interrupts ***/
@@ -116,17 +138,17 @@ void TIMER_COUNTER4_interrupt(uint8_t interrupt)
 		case 2: dev()->tc4->timsk4.var |= (1 << OCIE4A); break;
 		case 3: dev()->tc4->timsk4.var |= (1 << OCIE4B); break;
 		case 4: dev()->tc4->timsk4.var |= (1 << OCIE4D); break;
-		case 5: dev()->tc4->tccr4d.var |= (1 << FPIE4); break;
+		case 5: dev()->tc4->tccr4d.var = (dev()->tc4->tccr4d.var & ~(1 << FPF4)) | (1 << FPIE4); break;
 		default: break;
 	}
 	dev()->cpu->sreg.var |= (1 << 7);
 }
+
 void TIMER_COUNTER4_clear_interrupt(void)
 {
 	dev()->tc4->timsk4.var &= ~((1 << OCIE4D) | (1 << OCIE4A) | (1 << OCIE4B) | (1 << TOIE4));
-	dev()->tc4->tccr4d.var &= ~(1 << FPIE4);
+	dev()->tc4->tccr4d.var = (dev()->tc4->tccr4d.var & ~(1 << FPIE4)) | (1 << FPF4); // Disable FPIE4 & W1C FPF4
 	dev()->tc4->tifr4.var = (1 << OCF4D) | (1 << OCF4A) | (1 << OCF4B) | (1 << TOV4);
-	dev()->tc4->tccr4d.par.fpf4 = 1; // W1C Fault Protection Flag
 }
 
 /*** Compare Outputs ***/
@@ -142,6 +164,7 @@ void TIMER_COUNTER4_compoutmodeA(uint8_t mode)
 		default: break;
 	}
 }
+
 void TIMER_COUNTER4_compoutmodeB(uint8_t mode)
 {
 	uint8_t pwm_en = (dev()->tc4->tccr4b.par.pwm4x || (dev()->tc4->tccr4d.par.wgm4 != 0)) ? (1 << PWM4B) : 0;
@@ -154,6 +177,7 @@ void TIMER_COUNTER4_compoutmodeB(uint8_t mode)
 		default: break;
 	}
 }
+
 void TIMER_COUNTER4_compoutmodeD(uint8_t mode)
 {
 	uint8_t pwm_en = (dev()->tc4->tccr4b.par.pwm4x || (dev()->tc4->tccr4d.par.wgm4 != 0)) ? (1 << PWM4D) : 0;
@@ -166,6 +190,7 @@ void TIMER_COUNTER4_compoutmodeD(uint8_t mode)
 		default: break;
 	}
 }
+
 void TIMER_COUNTER4_clear_compoutmode(void)
 {
 	dev()->tc4->tccr4a.var &= ~((3 << COM4A0) | (3 << COM4B0) | (1 << PWM4A) | (1 << PWM4B));
@@ -180,6 +205,7 @@ void TIMER_COUNTER4_compareA(uint16_t compare){
 		dev()->tc4->ocr4a.var = (uint8_t)compare;
 	}
 }
+
 void TIMER_COUNTER4_compareB(uint16_t compare){
 	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
 	{
@@ -187,6 +213,7 @@ void TIMER_COUNTER4_compareB(uint16_t compare){
 		dev()->tc4->ocr4b.var = (uint8_t)compare;
 	}
 }
+
 void TIMER_COUNTER4_compareC(uint16_t compare){
 	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
 	{
@@ -194,6 +221,7 @@ void TIMER_COUNTER4_compareC(uint16_t compare){
 		dev()->tc4->ocr4c.var = (uint8_t)compare;
 	}
 }
+
 void TIMER_COUNTER4_compareD(uint16_t compare){
 	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
 	{
@@ -229,6 +257,7 @@ uint8_t TIMER_COUNTER4_start(uint16_t prescaler)
 	}
 	return timer4_state;
 }
+
 uint8_t TIMER_COUNTER4_stop(void)
 {
 	dev()->tc4->tccr4b.var &= ~(0x0F << CS40);

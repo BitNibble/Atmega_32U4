@@ -176,16 +176,40 @@
     <Compile Include="Library\74hc595.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Library\atcommands.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atcommands.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32u4_ac.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32u4_ac.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Library\atmega32U4_adc.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\atmega32U4_adc.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Library\atmega32u4_exint.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32u4_exint.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Library\atmega32u4_irq.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\atmega32u4_irq.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32u4_spi.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32u4_spi.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\atmega32U4_timer0.c">
@@ -222,6 +246,12 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\atmega32U4_uart.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32u4_usb.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\atmega32u4_usb.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\atmega_eeprom.c">
@@ -278,6 +308,9 @@
     <Compile Include="Library\lcd2p.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Library\lfsm.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Library\mega32u4.c">
       <SubType>compile</SubType>
     </Compile>
@@ -288,6 +321,15 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\mega32u4_register.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\mm74c923.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\mm74c923.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Library\pcf8563rtc.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Library\rotenc.c">

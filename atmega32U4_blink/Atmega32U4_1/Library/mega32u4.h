@@ -57,7 +57,7 @@ typedef struct {
 	Atmega32U4_TimerCounter0* const tc0;
 	Atmega32U4_TwoWireSerialInterface* const twi;
 	Atmega32U4_Usart1* const usart1;
-	Atmega32U4_UsbDeviceRegister* const usb_device;
+	Atmega32U4_UsbDeviceRegister* const usb;
 	Atmega32U4_WatchdogTimer* const wdt;
 	void (*enable_peripheral)(uint16_t peripheral_base);
 	void (*disable_peripheral)(uint16_t peripheral_base);

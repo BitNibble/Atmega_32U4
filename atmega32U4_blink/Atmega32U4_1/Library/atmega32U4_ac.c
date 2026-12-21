@@ -6,7 +6,7 @@ Hardware: Atmega32U4
 Date:     10/12/2026
 **********************************************************************/
 /*** Library ***/
-#include "atmega32U4_ac.h"
+#include "atmega32u4_ac.h"
 
 /*** Procedure and Function declaration ***/
 void AC_init(void);
@@ -22,10 +22,6 @@ uint8_t AC_output(void);
 
 /*** Internal State ***/
 static AC_Handler atmega32u4_ac_setup = {
-    // Callback
-    .callback = {
-        .comp_vect = NULL
-    },
     // V-table
     .init           = AC_init,
     .enable         = AC_enable,
@@ -136,12 +132,6 @@ void AC_clear_flag(void)
 uint8_t AC_output(void)
 {
     return (dev()->ac->acsr.var & (1 << ACO)) ? 1 : 0;
-}
-
-/*** Interrupts ***/
-ISR(ANALOG_COMP_vect)
-{
-    if(atmega32u4_ac_setup.callback.comp_vect){ atmega32u4_ac_setup.callback.comp_vect(); }
 }
 
 /*** EOF ***/

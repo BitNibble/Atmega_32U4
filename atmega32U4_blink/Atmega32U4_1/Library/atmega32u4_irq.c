@@ -5,7 +5,6 @@ License:  GNU General Public License
 Hardware: ATmega32U4
 *******************************************************************************/
 #include "atmega32u4_irq.h"
-#include <avr/interrupt.h>
 
 /*-------------------------------------------------------------
     EXTERNAL INTERRUPTS

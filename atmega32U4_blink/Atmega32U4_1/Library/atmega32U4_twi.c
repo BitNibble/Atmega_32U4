@@ -3,10 +3,10 @@
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32U4
-Date:     10/12/2026
+Date:     21/12/2026
 **********************************************************************/
 /*** Library ***/
-#include "atmega32U4_twi.h"
+#include "atmega32u4_twi.h"
 
 /*** Define and Macro ***/
 #define TWI_T_START                   0x08
@@ -81,46 +81,51 @@ TWI_Handler* twi(void){ return &atmega32u4_twi_setup; }
 void TWI_enable(uint8_t device_id, uint8_t prescaler)
 {
     uint8_t cmd = 0x00;
+    uint8_t twcr_init = (1 << TWEN);
 
-    // Power up TWI peripheral (PRTWI = bit 7 of PRR0)
-    dev()->cpu->prr0.var &= ~(1 << PRTWI);
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+    {
+        // Power up TWI peripheral (PRTWI = bit 7 of PRR0)
+        dev()->cpu->prr0.var &= ~(1 << PRTWI);
 
-    if(device_id > 0 && device_id < 128){
-        cmd = (device_id << 1) | (1 << TWGCE);
-    } else {
-        cmd = (1 << TWGCE); // Master mode (no slave address, accept general call)
+        if(device_id > 0 && device_id < 128){
+            cmd = (device_id << 1) | (1 << TWGCE);
+            twcr_init |= (1 << TWEA); // Enable ACK for own slave address & general call
+        } else {
+            cmd = (1 << TWGCE); // Master mode (no slave address, accept general call)
+        }
+        dev()->twi->twar.var = cmd;
+
+        // Configure PD0 (SCL) and PD1 (SDA) as open-drain inputs with internal pull-ups
+        dev()->portd->ddr.var  &= ~TWI_IO_MASK;
+        dev()->portd->port.var |= TWI_IO_MASK;
+
+        dev()->twi->twsr.var &= ~TWI_PRESCALER_MASK;
+        switch(prescaler){
+            case 1:
+                break;
+            case 4:
+                dev()->twi->twsr.var |= (1 << TWPS0);
+                break;
+            case 16:
+                dev()->twi->twsr.var |= (2 << TWPS0);
+                break;
+            case 64:
+                dev()->twi->twsr.var |= (3 << TWPS0);
+                break;
+            default:
+                prescaler = 1;
+                break;
+        }
+
+        uint32_t ratio = F_CPU / TWI_SCL_CLOCK;
+        uint32_t twbr_val = (ratio > 16UL) ? ((ratio - 16UL) / (2UL * prescaler)) : 10UL;
+        if(twbr_val < 10UL)  twbr_val = 10UL;
+        if(twbr_val > 255UL) twbr_val = 255UL;
+
+        dev()->twi->twbr.var = (uint8_t)twbr_val;
+        dev()->twi->twcr.var = twcr_init;
     }
-    dev()->twi->twar.var = cmd;
-
-    // Configure PD0 (SCL) and PD1 (SDA) as open-drain inputs with internal pull-ups
-    dev()->portd->ddr.var  &= ~TWI_IO_MASK;
-    dev()->portd->port.var |= TWI_IO_MASK;
-
-    dev()->twi->twsr.var &= ~TWI_PRESCALER_MASK;
-    switch(prescaler){
-        case 1:
-            break;
-        case 4:
-            dev()->twi->twsr.var |= (1 << TWPS0);
-            break;
-        case 16:
-            dev()->twi->twsr.var |= (2 << TWPS0);
-            break;
-        case 64:
-            dev()->twi->twsr.var |= (3 << TWPS0);
-            break;
-        default:
-            prescaler = 1;
-            break;
-    }
-	
-    uint32_t ratio = F_CPU / TWI_SCL_CLOCK;
-    uint32_t twbr_val = (ratio > 16UL) ? ((ratio - 16UL) / (2UL * prescaler)) : 10UL;
-    if(twbr_val < 10UL)  twbr_val = 10UL;
-    if(twbr_val > 255UL) twbr_val = 255UL;
-
-    dev()->twi->twbr.var = (uint8_t)twbr_val;
-    dev()->twi->twcr.var = (1 << TWEN);
 }
 
 void TWI_start(void)
@@ -208,13 +213,18 @@ void TWI_interrupt(uint8_t enable)
         dev()->cpu->sreg.par.i = 1;
     } else {
         dev()->twi->twcr.var &= ~((1 << TWINT) | (1 << TWIE));
+        irq()->twi->twi = NULL;
     }
 }
 
 void TWI_disable(void)
 {
-    dev()->twi->twcr.var = 0x00;
-    dev()->cpu->prr0.var |= (1 << PRTWI);
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+    {
+        dev()->twi->twcr.var = 0x00;
+        irq()->twi->twi = NULL;
+        dev()->cpu->prr0.var |= (1 << PRTWI);
+    }
 }
 
 static void TWI_wait_twint(uint16_t nticks)

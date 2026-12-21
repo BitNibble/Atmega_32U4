@@ -6,7 +6,7 @@ Hardware: Atmega32U4
 Date:     26/10/2025
 **********************************************************************/
 /*** Library ***/
-#include "atmega32U4_timer1.h"
+#include "atmega32u4_timer1.h"
 
 /*** Procedure and Function declaration ***/
 void TIMER_COUNTER1_wavegenmode(uint8_t wavegenmode);
@@ -275,24 +275,38 @@ void TIMER_COUNTER1_clear_compoutmode(void)
 	dev()->tc1->tccr1a.var &= ~(3 << COM1B0);
 	dev()->tc1->tccr1a.var &= ~(3 << COM1C0);
 }
-
 void TIMER_COUNTER1_compareA(uint16_t compare)
 {
-	dev()->tc1->ocr1a.var = compare;
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		dev()->tc1->ocr1a.par.h = (uint8_t)(compare >> 8);
+		dev()->tc1->ocr1a.par.l = (uint8_t)compare;
+	}
 }
 void TIMER_COUNTER1_compareB(uint16_t compare)
 {
-	dev()->tc1->ocr1b.var = compare;
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		dev()->tc1->ocr1b.par.h = (uint8_t)(compare >> 8);
+		dev()->tc1->ocr1b.par.l = (uint8_t)compare;
+	}
 }
 void TIMER_COUNTER1_compareC(uint16_t compare)
 {
-	dev()->tc1->ocr1c.var = compare;
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		dev()->tc1->ocr1c.par.h = (uint8_t)(compare >> 8);
+		dev()->tc1->ocr1c.par.l = (uint8_t)compare;
+	}
 }
 void TIMER_COUNTER1_icr(uint16_t top)
 {
-	dev()->tc1->icr1.var = top;
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		dev()->tc1->icr1.par.h = (uint8_t)(top >> 8);
+		dev()->tc1->icr1.par.l = (uint8_t)top;
+	}
 }
-
 uint8_t TIMER_COUNTER1_stop(void)
 {
 	dev()->tc1->tccr1b.var &= ~(7 << CS10); /* No clock source (stop) */

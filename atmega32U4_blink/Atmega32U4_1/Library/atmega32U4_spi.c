@@ -3,10 +3,10 @@
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32U4
-Date:     10/12/2026
+Date:     21/12/2026
 **********************************************************************/
 /*** Library ***/
-#include "atmega32U4_spi.h"
+#include "atmega32u4_spi.h"
 
 /*** Define & Macro ***/
 #define SPI_TIMEOUT_TICKS 10000U
@@ -27,10 +27,6 @@ void SPI_disable(void);
 
 /*** Internal State ***/
 static SPI_Handler atmega32u4_spi_setup = {
-    // Callback
-    .callback = {
-        .stc_vect = NULL
-    },
     // V-table
     .enable          = SPI_enable,
     .mode            = SPI_mode,
@@ -51,41 +47,44 @@ SPI_Handler* spi(void){ return &atmega32u4_spi_setup; }
 /*** Procedure and Function definition ***/
 void SPI_enable(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt)
 {
-    // Power up SPI (PRSPI = bit 2 of PRR0)
-    dev()->cpu->prr0.var &= ~(1 << PRSPI);
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+    {
+        // Power up SPI (PRSPI = bit 2 of PRR0)
+        dev()->cpu->prr0.var &= ~(1 << PRSPI);
 
-    // Clear SPCR & SPSR before configuring
-    dev()->spi->spcr.var = 0x00;
-    dev()->spi->spsr.var = 0x00;
+        // Clear SPCR & SPSR before configuring
+        dev()->spi->spcr.var = 0x00;
+        dev()->spi->spsr.var = 0x00;
 
-    if(role == SPI_MASTER){
-        // PB0 (SS), PB1 (SCK), PB2 (MOSI) as outputs; PB3 (MISO) as input
-        dev()->portb->ddr.var  |= ((1 << SPI_SS_PIN) | (1 << SPI_SCK_PIN) | (1 << SPI_MOSI_PIN));
-        dev()->portb->ddr.var  &= ~(1 << SPI_MISO_PIN);
-        dev()->portb->port.var |= (1 << SPI_SS_PIN); // Deselect SS (active low)
+        if(role == SPI_MASTER){
+            // PB0 (SS), PB1 (SCK), PB2 (MOSI) as outputs; PB3 (MISO) as input
+            dev()->portb->ddr.var  |= ((1 << SPI_SS_PIN) | (1 << SPI_SCK_PIN) | (1 << SPI_MOSI_PIN));
+            dev()->portb->ddr.var  &= ~(1 << SPI_MISO_PIN);
+            dev()->portb->port.var |= (1 << SPI_SS_PIN); // Deselect SS (active low)
 
-        dev()->spi->spcr.var |= (1 << MSTR);
-    } else {
-        // Slave mode: PB0 (SS), PB1 (SCK), PB2 (MOSI) as inputs; PB3 (MISO) as output
-        dev()->portb->ddr.var  &= ~((1 << SPI_SS_PIN) | (1 << SPI_SCK_PIN) | (1 << SPI_MOSI_PIN));
-        dev()->portb->ddr.var  |= (1 << SPI_MISO_PIN);
-        dev()->portb->port.var |= (1 << SPI_SS_PIN); // Pull-up on SS to avoid floating select
+            dev()->spi->spcr.var |= (1 << MSTR);
+        } else {
+            // Slave mode: PB0 (SS), PB1 (SCK), PB2 (MOSI) as inputs; PB3 (MISO) as output
+            dev()->portb->ddr.var  &= ~((1 << SPI_SS_PIN) | (1 << SPI_SCK_PIN) | (1 << SPI_MOSI_PIN));
+            dev()->portb->ddr.var  |= (1 << SPI_MISO_PIN);
+            dev()->portb->port.var |= (1 << SPI_SS_PIN); // Pull-up on SS to avoid floating select
 
-        dev()->spi->spcr.var &= ~(1 << MSTR);
+            dev()->spi->spcr.var &= ~(1 << MSTR);
+        }
+
+        SPI_mode(mode);
+        SPI_data_order(SPI_MSB_FIRST);
+        SPI_prescaler(prescaler);
+
+        // Enable SPI peripheral (SPE)
+        dev()->spi->spcr.var |= (1 << SPE);
+
+        // Clear any stale SPIF flag by reading SPSR then SPDR
+        (void)dev()->spi->spsr.var;
+        (void)dev()->spi->spdr.var;
+
+        SPI_interrupt(interrupt);
     }
-
-    SPI_mode(mode);
-    SPI_data_order(SPI_MSB_FIRST);
-    SPI_prescaler(prescaler);
-
-    // Enable SPI peripheral (SPE)
-    dev()->spi->spcr.var |= (1 << SPE);
-
-    // Clear any stale SPIF flag by reading SPSR then SPDR
-    (void)dev()->spi->spsr.var;
-    (void)dev()->spi->spdr.var;
-
-    SPI_interrupt(interrupt);
 }
 
 void SPI_mode(uint8_t mode)
@@ -158,6 +157,7 @@ void SPI_interrupt(uint8_t enable)
         dev()->cpu->sreg.var |= (1 << 7);
     } else {
         dev()->spi->spcr.var &= ~(1 << SPIE);
+        irq()->spi->stc = NULL;
     }
 }
 
@@ -207,15 +207,11 @@ void SPI_transfer_buffer(const uint8_t* tx_buf, uint8_t* rx_buf, uint16_t len)
 
 void SPI_disable(void)
 {
-    dev()->spi->spcr.var &= ~((1 << SPE) | (1 << SPIE));
-    dev()->cpu->prr0.var |= (1 << PRSPI);
-}
-
-/*** Interrupts ***/
-ISR(SPI_STC_vect)
-{
-    if(atmega32u4_spi_setup.callback.stc_vect){
-        atmega32u4_spi_setup.callback.stc_vect(dev()->spi->spdr.var);
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+    {
+        dev()->spi->spcr.var &= ~((1 << SPE) | (1 << SPIE));
+        irq()->spi->stc = NULL;
+        dev()->cpu->prr0.var |= (1 << PRSPI);
     }
 }
 

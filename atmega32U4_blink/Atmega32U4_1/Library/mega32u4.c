@@ -57,7 +57,7 @@ static dev_atmega32u4 atmega32u4_setup = {
 	// USART1
 	.usart1 = (Atmega32U4_Usart1*) Atmega32U4_Usart1_Address,
 	// USB_DEVICE
-	.usb_device = (Atmega32U4_UsbDeviceRegister*) Atmega32U4_UsbDeviceRegister_Address,
+	.usb = (Atmega32U4_UsbDeviceRegister*) Atmega32U4_UsbDeviceRegister_Address,
 	// WDT
 	.wdt = (Atmega32U4_WatchdogTimer*) Atmega32U4_WatchdogTimer_Address,
 	// Function

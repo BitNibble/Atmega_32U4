@@ -36,15 +36,8 @@ Date:     10/12/2026
 #define SPI_MOSI_PIN    2  // PB2
 #define SPI_MISO_PIN    3  // PB3
 
-/*** Callback ***/
-typedef struct {
-    void (*stc_vect)(uint8_t rx_data);
-} SPI_Callback;
-
 /*** Handler ***/
 typedef struct {
-    SPI_Callback callback;
-
     /*** V-Table ***/
     void (*enable)(uint8_t role, uint8_t mode, uint8_t prescaler, uint8_t interrupt);
     void (*mode)(uint8_t mode);

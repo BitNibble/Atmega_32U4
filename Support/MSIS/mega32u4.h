@@ -21,13 +21,13 @@ Date:     26092025
 /*** Library ***/
 #include <avr/io.h>
 #include "mega32u4_instance.h"
+#include "atmega32u4_irq.h"
 #include <avr/boot.h>
 #include <avr/fuse.h>
 #include <avr/wdt.h>
 #include <avr/eeprom.h>
 #include <avr/pgmspace.h>
 #include <avr/sleep.h>
-#include <avr/interrupt.h>
 #include <util/atomic.h>
 #include <util/delay.h>
 

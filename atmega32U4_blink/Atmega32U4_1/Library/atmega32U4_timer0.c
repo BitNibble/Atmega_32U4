@@ -6,7 +6,7 @@ Hardware: Atmega32U4
 Date:     27/10/2025
 **********************************************************************/
 /*** Library ***/
-#include "atmega32U4_timer0.h"
+#include "atmega32u4_timer0.h"
 
 /*** Procedure and Function declaration ***/
 void TIMER_COUNTER0_wavegenmode(uint8_t wavegenmode);

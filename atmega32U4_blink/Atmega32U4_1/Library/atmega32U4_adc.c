@@ -6,7 +6,7 @@ Hardware: Atmega32U4
 Date:     10/12/2026
 **********************************************************************/
 /*** Library ***/
-#include "atmega32U4_adc.h"
+#include "atmega32u4_adc.h"
 
 /*** Procedure and Function declaration ***/
 void ADC_init(uint8_t ref, uint8_t div);
@@ -177,8 +177,12 @@ uint8_t ADC_busy(void)
 
 uint16_t ADC_read(void)
 {
-	uint16_t val = dev()->adc->adc.var;
-	dev()->adc->adcsra.var |= (1 << ADIF);
+	uint16_t val;
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		val = dev()->adc->adc.var;
+		dev()->adc->adcsra.var = (dev()->adc->adcsra.var & ~(1 << ADIF)) | (1 << ADIF);
+	}
 	return val;
 }
 

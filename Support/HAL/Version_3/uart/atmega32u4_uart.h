@@ -1,9 +1,9 @@
 /************************************************************************
-    ATMEGA32U4_UART
+    ATMEGA32U4_UART (Interrupt-Driven Overwrite RX/TX with Frame Delimiter)
 Author:   Sergio Manuel Santos <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32u4 ETT ET-BASE
-Date:     10/12/2026
+Date:     21/12/2026
 ************************************************************************/
 #ifndef _ATMEGA32U4_UART_H_
 #define _ATMEGA32U4_UART_H_
@@ -17,7 +17,15 @@ Date:     10/12/2026
 #endif
 
 #ifndef UART_RX_BUFFER_SIZE
-	#define UART_RX_BUFFER_SIZE 32
+	#define UART_RX_BUFFER_SIZE 64
+#endif
+
+#ifndef UART_TX_BUFFER_SIZE
+	#define UART_TX_BUFFER_SIZE 64
+#endif
+
+#ifndef UART_FRAME_DELIMITER
+	#define UART_FRAME_DELIMITER '\n'
 #endif
 
 #define UARTvar char
@@ -27,12 +35,6 @@ Date:     10/12/2026
 #define ODD  1
 #define EVEN 2
 
-/*** Callback ***/
-typedef struct {
-    void (*rx_vect)(UARTvar rx_data);
-    void (*tx_vect)(void);
-} UART_Callback;
-
 /*** Parameters ***/
 typedef struct {
     uint32_t baudrate;
@@ -41,11 +43,11 @@ typedef struct {
     uint8_t Stopbits;
     uint8_t Parity;
     uint8_t last_error;
+    volatile uint8_t frame_ready;
 } UART_Parameter;
 
 /*** Handler ***/
 typedef struct {
-    UART_Callback callback;
     UART_Parameter par;
 
     /*** V-Table ***/
@@ -53,6 +55,7 @@ typedef struct {
     UARTvar (*read)(void);
     UARTvar (*getch)(void);
     UARTvar* (*gets)(void);
+    uint8_t (*available)(void);
     void (*rxflush)(void);
     void (*write)(UARTvar data);
     void (*putch)(UARTvar c);
