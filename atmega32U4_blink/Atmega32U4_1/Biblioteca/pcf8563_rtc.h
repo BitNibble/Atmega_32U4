@@ -8,8 +8,8 @@ Date: 29112022
 Comment:
 	Stable
  **************************************************************************************************/
-#ifndef _PCF8563RTC_H_
-	#define _PCF8563RTC_H_
+#ifndef _PCF8563_RTC_H_
+	#define _PCF8563_RTC_H_
 
 /*** Global Library ***/
 #include <inttypes.h>

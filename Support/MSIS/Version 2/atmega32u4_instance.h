@@ -3,7 +3,7 @@ ATMEGA 32U4 INSTANCE
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32U4
-Date:     26092025
+Date:     22122026
 ********************************************************************/
 #ifndef _ATMEGA32U4_INSTANCE_H_
 #define _ATMEGA32U4_INSTANCE_H_
@@ -15,12 +15,12 @@ Date:     26092025
 
 /*** Define & Macro ***/
 #define ZERO 0
-#define ONE 1
-#define TWO 2
-#define NIBBLE_BITS 4
-#define BYTE_BITS 8
-#define DBYTE_BITS 16
-#define WORD_BITS 32
+#define ONE 1UL
+#define TWO 2UL
+#define NIBBLE_BITS 4UL
+#define BYTE_BITS 8UL
+#define DBYTE_BITS 16UL
+#define WORD_BITS 32UL
 
 #define Atmega32U4_GPWR_Address 0x0000
 #define Atmega32U4_GPIAR_Address 0x001A

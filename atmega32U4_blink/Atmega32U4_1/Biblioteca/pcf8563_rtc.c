@@ -9,11 +9,11 @@ Comment:
 	Stable
  **************************************************************************************************/
 /*** File Library ***/
-#include "pcf8563rtc.h"
+#include "pcf8563_rtc.h"
 #if defined(__AVR_ATmega64__) || defined(__AVR_ATmega128__)
-	#include "atmega128mapping.h"
+	#include "atmega128_mapping.h"
 #elif defined(__AVR_ATmega328__) || defined(__AVR_ATmega328P__)
-	#include "atmega328mapping.h"
+	#include "atmega328_mapping.h"
 #else
 	#error "MCU Lib not available"
 #endif

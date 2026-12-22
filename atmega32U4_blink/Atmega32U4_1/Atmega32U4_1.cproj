@@ -137,223 +137,234 @@
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <ToolchainSettings>
       <com.microchip.xc8>
-        <com.microchip.xc8.compiler.general.ChangeDefaultCharTypeUnsigned>True</com.microchip.xc8.compiler.general.ChangeDefaultCharTypeUnsigned>
-        <com.microchip.xc8.compiler.general.ChangeDefaultBitFieldUnsigned>True</com.microchip.xc8.compiler.general.ChangeDefaultBitFieldUnsigned>
-        <com.microchip.xc8.compiler.symbols.DefSymbols>
-          <ListValues>
-            <Value>(%24DeviceMacro)</Value>
-            <Value>DEBUG</Value>
-          </ListValues>
-        </com.microchip.xc8.compiler.symbols.DefSymbols>
-        <com.microchip.xc8.compiler.directories.IncludePaths>
-          <ListValues>
-            <Value>../Library</Value>
-          </ListValues>
-        </com.microchip.xc8.compiler.directories.IncludePaths>
-        <com.microchip.xc8.compiler.optimization.level>Optimize debugging experience (-Og)</com.microchip.xc8.compiler.optimization.level>
-        <com.microchip.xc8.compiler.optimization.PackStructureMembers>True</com.microchip.xc8.compiler.optimization.PackStructureMembers>
-        <com.microchip.xc8.compiler.optimization.AllocateBytesNeededForEnum>True</com.microchip.xc8.compiler.optimization.AllocateBytesNeededForEnum>
-        <com.microchip.xc8.compiler.optimization.DebugLevel>Default (-g2)</com.microchip.xc8.compiler.optimization.DebugLevel>
-        <com.microchip.xc8.compiler.warnings.AllWarnings>True</com.microchip.xc8.compiler.warnings.AllWarnings>
-        <com.microchip.xc8.linker.libraries.Libraries>
-          <ListValues>
-            <Value>libm</Value>
-          </ListValues>
-        </com.microchip.xc8.linker.libraries.Libraries>
-        <com.microchip.xc8.linker.libraries.LibrarySearchPaths>
-          <ListValues>
-            <Value>../Library</Value>
-          </ListValues>
-        </com.microchip.xc8.linker.libraries.LibrarySearchPaths>
-        <com.microchip.xc8.assembler.debugging.DebugLevel>Default (-Wa,-g)</com.microchip.xc8.assembler.debugging.DebugLevel>
-      </com.microchip.xc8>
+  <com.microchip.xc8.common.outputfiles.hex>True</com.microchip.xc8.common.outputfiles.hex>
+  <com.microchip.xc8.common.outputfiles.eep>False</com.microchip.xc8.common.outputfiles.eep>
+  <com.microchip.xc8.common.outputfiles.usersignatures>False</com.microchip.xc8.common.outputfiles.usersignatures>
+  <com.microchip.xc8.common.outputfiles.lss>False</com.microchip.xc8.common.outputfiles.lss>
+  <com.microchip.xc8.compiler.general.ChangeDefaultCharTypeUnsigned>True</com.microchip.xc8.compiler.general.ChangeDefaultCharTypeUnsigned>
+  <com.microchip.xc8.compiler.general.ChangeDefaultBitFieldUnsigned>True</com.microchip.xc8.compiler.general.ChangeDefaultBitFieldUnsigned>
+  <com.microchip.xc8.compiler.symbols.DefSymbols>
+    <ListValues>
+      <Value>(%24DeviceMacro)</Value>
+      <Value>DEBUG</Value>
+    </ListValues>
+  </com.microchip.xc8.compiler.symbols.DefSymbols>
+  <com.microchip.xc8.compiler.directories.IncludePaths>
+    <ListValues>
+      <Value>../Biblioteca</Value>
+    </ListValues>
+  </com.microchip.xc8.compiler.directories.IncludePaths>
+  <com.microchip.xc8.compiler.optimization.level>Optimize debugging experience (-Og)</com.microchip.xc8.compiler.optimization.level>
+  <com.microchip.xc8.compiler.optimization.PackStructureMembers>True</com.microchip.xc8.compiler.optimization.PackStructureMembers>
+  <com.microchip.xc8.compiler.optimization.AllocateBytesNeededForEnum>True</com.microchip.xc8.compiler.optimization.AllocateBytesNeededForEnum>
+  <com.microchip.xc8.compiler.optimization.DebugLevel>Default (-g2)</com.microchip.xc8.compiler.optimization.DebugLevel>
+  <com.microchip.xc8.compiler.warnings.AllWarnings>True</com.microchip.xc8.compiler.warnings.AllWarnings>
+  <com.microchip.xc8.linker.general.GenerateMAPFile>False</com.microchip.xc8.linker.general.GenerateMAPFile>
+  <com.microchip.xc8.linker.libraries.Libraries>
+    <ListValues>
+      <Value>libm</Value>
+    </ListValues>
+  </com.microchip.xc8.linker.libraries.Libraries>
+  <com.microchip.xc8.linker.libraries.LibrarySearchPaths>
+    <ListValues>
+      <Value>../Library</Value>
+    </ListValues>
+  </com.microchip.xc8.linker.libraries.LibrarySearchPaths>
+  <com.microchip.xc8.assembler.debugging.DebugLevel>Default (-Wa,-g)</com.microchip.xc8.assembler.debugging.DebugLevel>
+</com.microchip.xc8>
     </ToolchainSettings>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Library\74hc595.c">
+    <Compile Include="Biblioteca\74hc595.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\74hc595.h">
+    <Compile Include="Biblioteca\74hc595.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atcommands.c">
+    <Compile Include="Biblioteca\atcommands.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atcommands.h">
+    <Compile Include="Biblioteca\atcommands.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_ac.c">
+    <Compile Include="Biblioteca\atmega32u4.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_ac.h">
+    <Compile Include="Biblioteca\atmega32u4_ac.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_adc.c">
+    <Compile Include="Biblioteca\atmega32u4_ac.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_adc.h">
+    <Compile Include="Biblioteca\atmega32u4_adc.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_analog.c">
+    <Compile Include="Biblioteca\atmega32u4_adc.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_analog.h">
+    <Compile Include="Biblioteca\atmega32u4_analog.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_exint.c">
+    <Compile Include="Biblioteca\atmega32u4_analog.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_exint.h">
+    <Compile Include="Biblioteca\atmega32u4_dev.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_irq.c">
+    <Compile Include="Biblioteca\atmega32u4_dev.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_irq.h">
+    <Compile Include="Biblioteca\atmega32u4_exint.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_spi.c">
+    <Compile Include="Biblioteca\atmega32u4_exint.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_spi.h">
+    <Compile Include="Biblioteca\atmega32u4_instance.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_timer0.c">
+    <Compile Include="Biblioteca\atmega32u4_irq.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_timer0.h">
+    <Compile Include="Biblioteca\atmega32u4_irq.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_timer1.c">
+    <Compile Include="Biblioteca\atmega32u4_register.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_timer1.h">
+    <Compile Include="Biblioteca\atmega32u4_spi.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_timer3.c">
+    <Compile Include="Biblioteca\atmega32u4_spi.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_timer3.h">
+    <Compile Include="Biblioteca\atmega32u4_timer0.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_timer4.c">
+    <Compile Include="Biblioteca\atmega32u4_timer0.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_timer4.h">
+    <Compile Include="Biblioteca\atmega32u4_timer1.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_twi.c">
+    <Compile Include="Biblioteca\atmega32u4_timer1.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_twi.h">
+    <Compile Include="Biblioteca\atmega32u4_timer3.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_uart.c">
+    <Compile Include="Biblioteca\atmega32u4_timer3.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_uart.h">
+    <Compile Include="Biblioteca\atmega32u4_timer4.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_usb.c">
+    <Compile Include="Biblioteca\atmega32u4_timer4.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_usb.h">
+    <Compile Include="Biblioteca\atmega32u4_twi.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega_eeprom.c">
+    <Compile Include="Biblioteca\atmega32u4_twi.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega_eeprom.h">
+    <Compile Include="Biblioteca\atmega32u4_uart.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\buffer.c">
+    <Compile Include="Biblioteca\atmega32u4_uart.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\buffer.h">
+    <Compile Include="Biblioteca\atmega32u4_usb.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\clock.c">
+    <Compile Include="Biblioteca\atmega32u4_usb.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\clock.h">
+    <Compile Include="Biblioteca\atmega32u4_utils.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\explode.c">
+    <Compile Include="Biblioteca\atmega_eeprom.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\explode.h">
+    <Compile Include="Biblioteca\atmega_eeprom.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\function.c">
+    <Compile Include="Biblioteca\buffer.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\function.h">
+    <Compile Include="Biblioteca\buffer.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\hx711.c">
+    <Compile Include="Biblioteca\clock.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\hx711.h">
+    <Compile Include="Biblioteca\clock.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\keypad.c">
+    <Compile Include="Biblioteca\explode.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\keypad.h">
+    <Compile Include="Biblioteca\explode.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\lcd.c">
+    <Compile Include="Biblioteca\function.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\lcd.h">
+    <Compile Include="Biblioteca\function.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\lcd2p.c">
+    <Compile Include="Biblioteca\hx711.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\lcd2p.h">
+    <Compile Include="Biblioteca\hx711.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\lfsm.h">
+    <Compile Include="Biblioteca\keypad.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4.c">
+    <Compile Include="Biblioteca\keypad.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4.h">
+    <Compile Include="Biblioteca\lcd.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_instance.h">
+    <Compile Include="Biblioteca\lcd.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\atmega32u4_register.h">
+    <Compile Include="Biblioteca\lcd2p.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\mm74c923.c">
+    <Compile Include="Biblioteca\lcd2p.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\mm74c923.h">
+    <Compile Include="Biblioteca\lfsm.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\pcf8563rtc.h">
+    <Compile Include="Biblioteca\mm74c923.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\rotenc.c">
+    <Compile Include="Biblioteca\mm74c923.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\rotenc.h">
+    <Compile Include="Biblioteca\pcf8563_rtc.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\watch.c">
+    <Compile Include="Biblioteca\rotenc.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\watch.h">
+    <Compile Include="Biblioteca\rotenc.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\znpid.c">
+    <Compile Include="Biblioteca\watch.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Library\znpid.h">
+    <Compile Include="Biblioteca\watch.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Biblioteca\znpid.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Biblioteca\znpid.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="main.c">
@@ -361,7 +372,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Library" />
+    <Folder Include="Biblioteca" />
   </ItemGroup>
   <Import Project="$(AVRSTUDIO_EXE_PATH)\\Vs\\Compiler.targets" />
 </Project>

@@ -1,9 +1,9 @@
 /********************************************************************
-ATMEGA 32U4 MAPPING
+ATMEGA 32U4
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega32U4
-Date:     26092025
+Date:     22122026
 ********************************************************************/
 #ifndef _ATMEGA32U4_H_
 #define _ATMEGA32U4_H_
@@ -20,7 +20,7 @@ Date:     26092025
 
 /*** Library ***/
 #include <avr/io.h>
-#include "atmega32u4_instance.h"
+#include "atmega32u4_dev.h"
 #include "atmega32u4_irq.h"
 #include <avr/boot.h>
 #include <avr/fuse.h>
@@ -30,41 +30,6 @@ Date:     26092025
 #include <avr/sleep.h>
 #include <util/atomic.h>
 #include <util/delay.h>
-
-/*******************************************************************/
-/********************** ATMEGA 32U4 IMAGE **************************/
-/*******************************************************************/
-typedef const struct {
-	//		Second Layer
-	Atmega32U4_GPIAR* const gpiar;
-	Atmega32U4_AnalogComparator* const ac;
-	Atmega32U4_AnalogToDigitalConverter* const adc;
-	Atmega32U4_Bootloader* const boot_load;
-	Atmega32U4_CPURegister* const cpu;
-	Atmega32U4_Eeprom* const eeprom;
-	Atmega32U4_ExternalInterrupt* const exint;
-	Atmega32U4_PORTB* const portb;
-	Atmega32U4_PORTC* const portc;
-	Atmega32U4_PORTD* const portd;
-	Atmega32U4_PORTE* const porte;
-	Atmega32U4_PORTF* const portf;
-	Atmega32U4_JtagInterface* const jtag;
-	Atmega32U4_PhaseLockedLoop* const pll;
-	Atmega32U4_SerialPeripherialInterface* const spi;
-	Atmega32U4_TimerCounter4* const tc4;
-	Atmega32U4_TimerCounter1* const tc1;
-	Atmega32U4_TimerCounter3* const tc3;
-	Atmega32U4_TimerCounter0* const tc0;
-	Atmega32U4_TwoWireSerialInterface* const twi;
-	Atmega32U4_Usart1* const usart1;
-	Atmega32U4_UsbDeviceRegister* const usb;
-	Atmega32U4_WatchdogTimer* const wdt;
-	void (*enable_peripheral)(uint16_t peripheral_base);
-	void (*disable_peripheral)(uint16_t peripheral_base);
-} dev_atmega32u4;
-
-/*** Global Header ***/
-dev_atmega32u4* dev(void);
 
 /*** Common ***/
 uint16_t ReadHLByte(U_dbyte reg);

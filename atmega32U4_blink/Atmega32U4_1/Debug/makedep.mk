@@ -2,63 +2,65 @@
 # Automatically-generated file. Do not edit or delete the file
 ################################################################################
 
-Library\74hc595.c
+Biblioteca\74hc595.c
 
-Library\atcommands.c
+Biblioteca\atcommands.c
 
-Library\atmega32u4_ac.c
+Biblioteca\atmega32u4_ac.c
 
-Library\atmega32u4_adc.c
+Biblioteca\atmega32u4_adc.c
 
-Library\atmega32u4_analog.c
+Biblioteca\atmega32u4_analog.c
 
-Library\atmega32u4_exint.c
+Biblioteca\atmega32u4_dev.c
 
-Library\atmega32u4_irq.c
+Biblioteca\atmega32u4_exint.c
 
-Library\atmega32u4_spi.c
+Biblioteca\atmega32u4_irq.c
 
-Library\atmega32u4_timer0.c
+Biblioteca\atmega32u4_spi.c
 
-Library\atmega32u4_timer1.c
+Biblioteca\atmega32u4_timer0.c
 
-Library\atmega32u4_timer3.c
+Biblioteca\atmega32u4_timer1.c
 
-Library\atmega32u4_timer4.c
+Biblioteca\atmega32u4_timer3.c
 
-Library\atmega32u4_twi.c
+Biblioteca\atmega32u4_timer4.c
 
-Library\atmega32u4_uart.c
+Biblioteca\atmega32u4_twi.c
 
-Library\atmega32u4_usb.c
+Biblioteca\atmega32u4_uart.c
 
-Library\atmega_eeprom.c
+Biblioteca\atmega32u4_usb.c
 
-Library\buffer.c
+Biblioteca\atmega32u4_utils.c
 
-Library\clock.c
+Biblioteca\atmega_eeprom.c
 
-Library\explode.c
+Biblioteca\buffer.c
 
-Library\function.c
+Biblioteca\clock.c
 
-Library\hx711.c
+Biblioteca\explode.c
 
-Library\keypad.c
+Biblioteca\function.c
 
-Library\lcd.c
+Biblioteca\hx711.c
 
-Library\lcd2p.c
+Biblioteca\keypad.c
 
-Library\atmega32u4.c
+Biblioteca\lcd.c
 
-Library\mm74c923.c
+Biblioteca\lcd2p.c
 
-Library\rotenc.c
+Biblioteca\mm74c923.c
 
-Library\watch.c
+Biblioteca\rotenc.c
 
-Library\znpid.c
+Biblioteca\watch.c
+
+Biblioteca\znpid.c
 
 main.c
 
