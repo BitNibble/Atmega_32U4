@@ -8,6 +8,7 @@ Date:     22122026
 /*** File Library ***/
 #include "atmega32u4_dev.h"
 #include <avr/io.h>
+#include <util/atomic.h>
 
 /*** Internal Function Prototypes ***/
 void EnablePeripheral(uint16_t peripheral_base);
@@ -71,72 +72,78 @@ dev_atmega32u4* dev(void) { return (dev_atmega32u4*) &atmega32u4_setup; }
 // Function
 void EnablePeripheral(uint16_t peripheral_base)
 {
-	switch(peripheral_base){
-		case Atmega32U4_AnalogToDigitalConverter_Address:
-		atmega32u4_setup.cpu->prr0.var &= ~(1 << PRADC);
-		break;
-		case Atmega32U4_SerialPeripherialInterface_Address:
-		atmega32u4_setup.cpu->prr0.var &= ~(1 << PRSPI);
-		break;
-		case Atmega32U4_TimerCounter1_Address:
-		atmega32u4_setup.cpu->prr0.var &= ~(1 << PRTIM1);
-		break;
-		case Atmega32U4_TimerCounter0_Address:
-		atmega32u4_setup.cpu->prr0.var &= ~(1 << PRTIM0);
-		break;
-		case Atmega32U4_TwoWireSerialInterface_Address:
-		atmega32u4_setup.cpu->prr0.var &= ~(1 << PRTWI);
-		break;
-		case Atmega32U4_Usart1_Address:
-		atmega32u4_setup.cpu->prr1.var &= ~(1 << PRUSART1);
-		break;
-		case Atmega32U4_TimerCounter3_Address:
-		atmega32u4_setup.cpu->prr1.var &= ~(1 << PRTIM3);
-		break;
-		case Atmega32U4_TimerCounter4_Address:
-		atmega32u4_setup.cpu->prr1.var &= ~(1 << PRTIM4);
-		break;
-		case Atmega32U4_UsbDeviceRegister_Address:
-		atmega32u4_setup.cpu->prr1.var &= ~(1 << PRUSB);
-		break;
-		default:
-		break;
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		switch(peripheral_base){
+			case Atmega32U4_AnalogToDigitalConverter_Address:
+				atmega32u4_setup.cpu->prr0.var &= ~(1 << PRADC);
+				break;
+			case Atmega32U4_SerialPeripherialInterface_Address:
+				atmega32u4_setup.cpu->prr0.var &= ~(1 << PRSPI);
+				break;
+			case Atmega32U4_TimerCounter1_Address:
+				atmega32u4_setup.cpu->prr0.var &= ~(1 << PRTIM1);
+				break;
+			case Atmega32U4_TimerCounter0_Address:
+				atmega32u4_setup.cpu->prr0.var &= ~(1 << PRTIM0);
+				break;
+			case Atmega32U4_TwoWireSerialInterface_Address:
+				atmega32u4_setup.cpu->prr0.var &= ~(1 << PRTWI);
+				break;
+			case Atmega32U4_Usart1_Address:
+				atmega32u4_setup.cpu->prr1.var &= ~(1 << PRUSART1);
+				break;
+			case Atmega32U4_TimerCounter3_Address:
+				atmega32u4_setup.cpu->prr1.var &= ~(1 << PRTIM3);
+				break;
+			case Atmega32U4_TimerCounter4_Address:
+				atmega32u4_setup.cpu->prr1.var &= ~(1 << PRTIM4);
+				break;
+			case Atmega32U4_UsbDeviceRegister_Address:
+				atmega32u4_setup.cpu->prr1.var &= ~(1 << PRUSB);
+				break;
+			default:
+				break;
+		}
 	}
 }
 
 void DisablePeripheral(uint16_t peripheral_base)
 {
-	switch(peripheral_base){
-		case Atmega32U4_AnalogToDigitalConverter_Address:
-		atmega32u4_setup.adc->adcsra.var &= ~(1 << ADEN); // Hardware requires ADEN=0 before PRADC=1
-		atmega32u4_setup.cpu->prr0.var |= (1 << PRADC);
-		break;
-		case Atmega32U4_SerialPeripherialInterface_Address:
-		atmega32u4_setup.cpu->prr0.var |= (1 << PRSPI);
-		break;
-		case Atmega32U4_TimerCounter1_Address:
-		atmega32u4_setup.cpu->prr0.var |= (1 << PRTIM1);
-		break;
-		case Atmega32U4_TimerCounter0_Address:
-		atmega32u4_setup.cpu->prr0.var |= (1 << PRTIM0);
-		break;
-		case Atmega32U4_TwoWireSerialInterface_Address:
-		atmega32u4_setup.cpu->prr0.var |= (1 << PRTWI);
-		break;
-		case Atmega32U4_Usart1_Address:
-		atmega32u4_setup.cpu->prr1.var |= (1 << PRUSART1);
-		break;
-		case Atmega32U4_TimerCounter3_Address:
-		atmega32u4_setup.cpu->prr1.var |= (1 << PRTIM3);
-		break;
-		case Atmega32U4_TimerCounter4_Address:
-		atmega32u4_setup.cpu->prr1.var |= (1 << PRTIM4);
-		break;
-		case Atmega32U4_UsbDeviceRegister_Address:
-		atmega32u4_setup.cpu->prr1.var |= (1 << PRUSB);
-		break;
-		default:
-		break;
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		switch(peripheral_base){
+			case Atmega32U4_AnalogToDigitalConverter_Address:
+			atmega32u4_setup.adc->adcsra.var &= ~(1 << ADEN); // Hardware requires ADEN=0 before PRADC=1
+			atmega32u4_setup.cpu->prr0.var |= (1 << PRADC);
+			break;
+			case Atmega32U4_SerialPeripherialInterface_Address:
+			atmega32u4_setup.cpu->prr0.var |= (1 << PRSPI);
+			break;
+			case Atmega32U4_TimerCounter1_Address:
+			atmega32u4_setup.cpu->prr0.var |= (1 << PRTIM1);
+			break;
+			case Atmega32U4_TimerCounter0_Address:
+			atmega32u4_setup.cpu->prr0.var |= (1 << PRTIM0);
+			break;
+			case Atmega32U4_TwoWireSerialInterface_Address:
+			atmega32u4_setup.cpu->prr0.var |= (1 << PRTWI);
+			break;
+			case Atmega32U4_Usart1_Address:
+			atmega32u4_setup.cpu->prr1.var |= (1 << PRUSART1);
+			break;
+			case Atmega32U4_TimerCounter3_Address:
+			atmega32u4_setup.cpu->prr1.var |= (1 << PRTIM3);
+			break;
+			case Atmega32U4_TimerCounter4_Address:
+			atmega32u4_setup.cpu->prr1.var |= (1 << PRTIM4);
+			break;
+			case Atmega32U4_UsbDeviceRegister_Address:
+			atmega32u4_setup.cpu->prr1.var |= (1 << PRUSB);
+			break;
+			default:
+			break;
+		}
 	}
 }
 

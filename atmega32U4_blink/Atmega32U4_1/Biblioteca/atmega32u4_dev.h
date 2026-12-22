@@ -16,10 +16,6 @@ Date:     22122026
 /*** Library ***/
 #include "atmega32u4_instance.h"
 
-/*** Internal Function Prototypes ***/
-void EnablePeripheral(uint16_t peripheral_base);
-void DisablePeripheral(uint16_t peripheral_base);
-
 /*******************************************************************/
 /********************** ATMEGA 32U4 IMAGE **************************/
 /*******************************************************************/
